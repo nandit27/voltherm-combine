@@ -182,7 +182,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                         <div className='relative w-full h-full'>
                             <div className='sticky top-32 rounded-[2rem] bg-[#f5f5f5]/80 p-8 flex items-center justify-center border border-neutral-200/50 aspect-square overflow-hidden'>
                                 <img
-                                    src={product.image?.startsWith('/') ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'}${product.image}` : (product.image || '/placeholder-image.jpg')}
+                                    src={product.image?.startsWith('/') ? product.image : (product.image || '/placeholder-image.jpg')}
                                     alt={product.title}
                                     className='w-full h-full object-contain drop-shadow-xl transition-transform hover:scale-110 duration-700'
                                 />
@@ -364,7 +364,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
 
                                             <div className='relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#f5f5f5] border border-neutral-100 flex items-center justify-center'>
                                                 <img
-                                                    src={item.image?.startsWith('/') ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'}${item.image}` : (item.image || '/placeholder-image.jpg')}
+                                                    src={item.image?.startsWith('/') ? item.image : (item.image || '/placeholder-image.jpg')}
                                                     alt={item.title}
                                                     className='object-contain p-1 w-full h-full'
                                                 />

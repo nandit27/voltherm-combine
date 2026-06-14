@@ -137,25 +137,37 @@ class ApiService {
         }
     }
 
-    // Test connection method with retry logic
+    // Test connection method with retry logic and caching
+    private lastTestResult: boolean | null = null;
+    private lastTestTime = 0;
+
     async testConnection(): Promise<boolean> {
-        const maxRetries = 3;
-        const retryDelay = 1000; // 1 second
+        // Cache result for 5 seconds
+        const now = Date.now();
+        if (now - this.lastTestTime < 5000 && this.lastTestResult !== null) {
+            return this.lastTestResult;
+        }
+
+        const maxRetries = 2;
+        const retryDelay = 500;
 
         for (let attempt = 1; attempt <= maxRetries; attempt++) {
             try {
                 console.log(`🔄 Testing backend connection (attempt ${attempt}/${maxRetries})...`);
                 const response = await this.apiCall<ApiResponse<BackendProduct[]>>('/api/products');
                 console.log('✅ Backend connection successful');
+                this.lastTestResult = response.success;
+                this.lastTestTime = Date.now();
                 return response.success;
             } catch (error) {
                 console.warn(`⚠️ Backend connection attempt ${attempt} failed:`, error);
                 
                 if (attempt < maxRetries) {
-                    console.log(`⏳ Retrying in ${retryDelay}ms...`);
                     await new Promise(resolve => setTimeout(resolve, retryDelay));
                 } else {
                     console.error('❌ All backend connection attempts failed');
+                    this.lastTestResult = false;
+                    this.lastTestTime = Date.now();
                     return false;
                 }
             }

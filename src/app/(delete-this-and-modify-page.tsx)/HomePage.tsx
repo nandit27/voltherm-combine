@@ -56,7 +56,7 @@ const HomePage: React.FC = () => {
             badge: 'Drone Batteries',
             title: 'Smart Aerial Power Solutions',
             desc: 'Made in India SMART Drone Battery Packs with remote monitoring, cell-level active balancing, soft charging below 3V, and high discharge current for professional UAV applications.',
-            image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1200&auto=format&fit=crop',
+            image: '/images/products/dronebatterypack-2.jpg',
             specs: ['Made in India', 'Remote Monitoring', 'BIS Certified']
         },
         {
@@ -83,7 +83,7 @@ const HomePage: React.FC = () => {
         },
         {
             title: 'Solar Energy Storage',
-            image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=800&auto=format&fit=crop',
+            image: '/images/products/energystoragesystem.jpg',
             icon: Sun,
             desc: 'Versatile energy storage for solar, industrial, data center, and residential applications with advanced lithium technology.'
         },
@@ -101,7 +101,7 @@ const HomePage: React.FC = () => {
         },
         {
             title: 'Drone Battery Packs',
-            image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop',
+            image: '/images/products/dronebatterypack.png',
             icon: Shield,
             desc: 'Made in India SMART Drone Battery Packs with remote monitoring, cell-level active balancing, and high discharge current.'
         },
@@ -113,7 +113,7 @@ const HomePage: React.FC = () => {
         },
         {
             title: 'Raw Materials & BMS',
-            image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=800&auto=format&fit=crop',
+            image: '/images/products/rawmaterials.jpeg',
             icon: Database,
             desc: 'Smart BMS up to 24S/77V, epoxy sheets, Anderson connectors, cell holders, and all raw materials for battery pack manufacturing.'
         }

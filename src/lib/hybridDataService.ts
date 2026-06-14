@@ -7,14 +7,29 @@ import { type Product, type Certificate, type Inquiry, type ContactInfo } from '
 
 class HybridDataService {
   private isOnline = true;
+  private lastConnectionCheck = 0;
+  private connectionCheckPromise: Promise<boolean> | null = null;
 
   async checkConnection(): Promise<boolean> {
+    const now = Date.now();
+    // Cache connection status for 10 seconds to avoid redundant checks
+    if (now - this.lastConnectionCheck < 10000 && this.connectionCheckPromise) {
+      return this.connectionCheckPromise;
+    }
+    
+    this.connectionCheckPromise = this._checkConnection();
+    return this.connectionCheckPromise;
+  }
+
+  private async _checkConnection(): Promise<boolean> {
     try {
       this.isOnline = await apiService.testConnection();
+      this.lastConnectionCheck = Date.now();
       return this.isOnline;
     } catch (error) {
       console.warn('Backend connection failed:', error);
       this.isOnline = false;
+      this.lastConnectionCheck = Date.now();
       return false;
     }
   }

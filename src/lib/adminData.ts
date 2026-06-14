@@ -327,7 +327,7 @@ export const defaultProducts: Product[] = [
         title: 'Small Lithium Batteries for Electronic Devices',
         description:
             'Compact lithium batteries designed for a wide range of electronic devices including solar lights, LED lights, emergency lights, POS machines, ticket/receipt printers, smoke detectors, fire alarm systems, Wi-Fi modem/routers, and toys.',
-        image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=800&auto=format&fit=crop',
+        image: '/images/products/smallelectronicdevices.jpg',
         specs: ['Compact', 'Versatile', 'Multi-Device', 'Reliable'],
         color: 'from-purple-500 to-pink-400',
         visible: true,
@@ -347,7 +347,7 @@ export const defaultProducts: Product[] = [
         title: 'Energy Storage System',
         description:
             'Versatile energy storage solutions suitable for solar applications, industrial use, data centers, server rooms, and residential applications. Reliable power backup with advanced lithium battery technology.',
-        image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&auto=format',
+        image: '/images/products/energystoragesystem.jpg',
         specs: ['Solar Ready', 'Industrial Grade', 'Residential', 'Data Centers'],
         color: 'from-blue-500 to-cyan-400',
         visible: true,
@@ -367,7 +367,7 @@ export const defaultProducts: Product[] = [
         title: 'Off-grid Solar System',
         description:
             'Complete off-grid solar power system with lithium batteries offering prolonged lifespan. Includes LED lights, DC fan, mobile charging capabilities with long backup hours and 5-years warranty.',
-        image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=800&auto=format&fit=crop',
+        image: '/images/products/off-gridsolarsystem.jpg',
         specs: ['Off-grid', '5-Year Warranty', 'Long Backup', 'Mobile Charging'],
         color: 'from-amber-500 to-orange-400',
         visible: true,
@@ -408,7 +408,7 @@ export const defaultProducts: Product[] = [
         title: 'Solar Smart Bench with Advertising Screen',
         description:
             'A bench that pays for itself with an integrated advertising screen. Features solar-powered Li-ion battery system, Wi-Fi connectivity, laptop and smartphone charging, warm LED lights, and all-weather protection.',
-        image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=800&auto=format&fit=crop',
+        image: '/images/products/smartparkbench.jpg',
         specs: ['Advertising Screen', 'Solar Powered', 'Wi-Fi', 'Revenue Generating'],
         color: 'from-yellow-500 to-amber-400',
         visible: true,
@@ -448,7 +448,7 @@ export const defaultProducts: Product[] = [
         title: 'Solar Advertisement Boards',
         description:
             'Advertise your products on well-lit large screens powered by solar. Maintenance-free and long-lasting system that increases your outreach even at far-out places. Let solar take care of your electricity bill for years.',
-        image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=800&auto=format&fit=crop',
+        image: '/images/products/advertisement.jpg',
         specs: ['Solar Powered', 'Maintenance Free', 'Large Screen', 'Far Outreach'],
         color: 'from-blue-500 to-indigo-400',
         visible: true,
@@ -467,7 +467,7 @@ export const defaultProducts: Product[] = [
         title: 'Solar Gadgets Collection',
         description:
             'Complete range of solar-powered gadgets including solar power banks, table lamps, wall-mounted lights, decorative lights, pillar lamps, stud lights, and emergency lights.',
-        image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=800&auto=format&fit=crop',
+        image: '/images/products/solargadgets.jpeg',
         specs: ['Power Bank', 'Table Lamps', 'Wall Lights', 'Decorative', 'Emergency'],
         color: 'from-yellow-500 to-orange-400',
         visible: true,
@@ -486,7 +486,7 @@ export const defaultProducts: Product[] = [
         title: 'Solar Street Lights',
         description:
             'Lithium battery-powered street lights with integrated solar panel. Features best quality casing, over charge protection, under voltage protection, over temperature protection, short circuit protection, and 5 years warranty.',
-        image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=800&auto=format&fit=crop',
+        image: '/images/products/solarstreetlights.jpeg',
         specs: ['Solar Panel', '5-Year Warranty', 'Integrated Design', 'Auto Protection'],
         color: 'from-slate-500 to-gray-600',
         visible: true,
@@ -507,7 +507,7 @@ export const defaultProducts: Product[] = [
         title: 'SMART Drone Battery Pack',
         description:
             'Made in India SMART Drone Battery Packs with remote battery monitoring, cell-level voltage active balancing, soft charging feature when cell goes below 3V, over charge and discharge protection, and high discharge current capability.',
-        image: 'https://5.imimg.com/data5/ANDROID/Default/2025/9/546735543/OQ/MC/GY/100678072/product-jpeg.jpg',
+        image: '/images/products/dronebatterypack.png',
         specs: ['Made in India', 'Remote Monitoring', 'Active Balancing', 'High Discharge', 'BIS Certified'],
         color: 'from-red-500 to-pink-400',
         visible: true,
@@ -552,7 +552,7 @@ export const defaultProducts: Product[] = [
         title: 'Raw Materials for Battery Pack',
         description:
             'Complete range of raw materials for battery pack manufacturing including Smart BMS (up to 24S and 77V, waterproof with balance and temperature sensor), epoxy sheets, Anderson connectors, cell holders, PVC heat shrink, nickel strips, insulation tapes, and protection circuits.',
-        image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&auto=format',
+        image: '/images/products/rawmaterials.jpeg',
         specs: ['Smart BMS', 'Connectors', 'Cell Holders', 'Nickel Strips', 'Insulation'],
         color: 'from-gray-500 to-slate-600',
         visible: true,

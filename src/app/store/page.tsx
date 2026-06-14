@@ -624,7 +624,7 @@ export default function StorePage() {
                                 {/* Product Image */}
                                 <div className='relative mb-5 h-52 w-full overflow-hidden rounded-2xl bg-[#f5f5f5] border border-neutral-100 flex items-center justify-center'>
                                     <Image
-                                        src={product.image?.startsWith('/') ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'}${product.image}` : (product.image || '/placeholder-image.jpg')}
+                                        src={product.image?.startsWith('/') ? product.image : (product.image || '/placeholder-image.jpg')}
                                         alt={product.title}
                                         fill
                                         className='object-cover p-1 transition-transform duration-700 group-hover:scale-[1.02]'
@@ -792,7 +792,7 @@ export default function StorePage() {
 
                                             <div className='relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#f5f5f5] border border-neutral-100 flex items-center justify-center'>
                                                 <Image
-                                                    src={item.image?.startsWith('/') ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'}${item.image}` : (item.image || '/placeholder-image.jpg')}
+                                                    src={item.image?.startsWith('/') ? item.image : (item.image || '/placeholder-image.jpg')}
                                                     alt={item.title}
                                                     fill
                                                     className='object-contain p-1'

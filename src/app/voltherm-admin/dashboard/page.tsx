@@ -106,6 +106,8 @@ export default function AdminDashboard() {
     const [adminUsername, setAdminUsername] = useState('Administrator');
 
     useEffect(() => {
+        let cancelled = false;
+        
         const loadData = async () => {
             setMounted(true);
             if (!checkAdminSession()) {
@@ -116,22 +118,18 @@ export default function AdminDashboard() {
             try {
                 console.log('🔄 Loading admin dashboard data...');
                 
-                // Force a clean reload by clearing any potentially stale localStorage first
                 if (typeof window !== 'undefined') {
-                    console.log('🧹 Clearing potentially stale localStorage data...');
                     localStorage.removeItem('voltherm_products');
                 }
                 
-                // Fetch admin profile
                 try {
                     const profileResponse = await apiService.getAdminProfile();
-                    if (profileResponse.success && profileResponse.data) {
+                    if (profileResponse.success && profileResponse.data && !cancelled) {
                         setAdminUsername(profileResponse.data.username);
                     }
-                } catch (profileError) {
-                    console.error('Failed to fetch admin profile:', profileError);
-                    // Keep default "Administrator"
-                }
+                } catch (_) {}
+                
+                if (cancelled) return;
                 
                 setProducts(await adminDataService.getProducts());
                 setCertificates(await adminDataService.getCertificates());
@@ -146,7 +144,8 @@ export default function AdminDashboard() {
         };
         
         loadData();
-    }, [router]);
+        return () => { cancelled = true; };
+    }, []);
 
     const handleLogout = () => {
         clearAdminSession();
@@ -1248,7 +1247,7 @@ function ProductsTab({
                                     {formData.image && (
                                         <div className='relative inline-block'>
                                             <img
-                                                src={formData.image.startsWith('/') ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'}${formData.image}` : formData.image}
+                                                src={formData.image}
                                                 alt='Preview'
                                                 className='h-auto max-w-48 rounded-lg border border-slate-200 shadow-sm'
                                             />
@@ -1598,7 +1597,7 @@ function ProductsTab({
                                 <div className='relative shrink-0'>
                                     <div className='h-24 w-24 overflow-hidden rounded-lg border-3 border-cyan-400 bg-slate-50 shadow-md'>
                                         <img
-                                            src={product.image?.startsWith('/') ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'}${product.image}` : (product.image || '/placeholder-image.jpg')}
+                                            src={product.image?.startsWith('/') ? product.image : (product.image || '/placeholder-image.jpg')}
                                             alt={product.title}
                                             className='h-full w-full object-cover'
                                             onError={(e) => {

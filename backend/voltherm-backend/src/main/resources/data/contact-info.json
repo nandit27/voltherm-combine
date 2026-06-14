@@ -1,0 +1,33 @@
+{
+  "id": "contact-main",
+  "salesEmail": "Sales@VolthermTechnologies.com",
+  "salesPhoneNumber": "+91-7485918169",
+  "businessEmail": "Info@VolthermTechnologies.com",
+  "supportPhoneNumber": "+91-9998974127",
+  "mainAddress": {
+    "companyName": "Voltherm Technologies",
+    "addressLine1": "Plot No. B-5/2, Electronics Estate GIDC",
+    "addressLine2": "Sector 25",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "pincode": "382024",
+    "phoneNumber": "+91-7485918169"
+  },
+  "branches": [
+    {
+      "branchId": "branch1",
+      "branchName": "Branch Office - Rajkot",
+      "addressLine1": "Plot No. 103, Ruda Transport Nagar",
+      "addressLine2": "Nr. Sat Hanuman, Ahmedabad Highway, Navagam",
+      "city": "Rajkot",
+      "state": "Gujarat",
+      "pincode": 360001,
+      "phoneNumber": "+91-9409421304"
+    }
+  ],
+  "facebookUrl": "https://www.facebook.com/voltherm",
+  "xUrl": "https://x.com/voltherm",
+  "instagramUrl": "https://www.instagram.com/volthermtech",
+  "linkedinUrl": "https://www.linkedin.com/company/volthermtechnologies",
+  "indiamartUrl": "https://www.indiamart.com/voltherm-technologies"
+}

@@ -15,22 +15,31 @@ import {
 
 class AdminDataService {
   private isOnline = true;
+  private lastAuthCheck = 0;
+  private lastConnectionCheck = 0;
+  private connectionCheckPromise: Promise<boolean> | null = null;
 
   private async ensureAuthentication(): Promise<boolean> {
+    const now = Date.now();
+    // Cache auth check for 30 seconds
+    if (now - this.lastAuthCheck < 30000) {
+      return this.isOnline;
+    }
+    
     try {
-      // Check if we can access an admin endpoint
       const testResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'}/api/inquiries`, {
         method: 'GET',
         credentials: 'include'
       });
       
       if (testResponse.status === 401) {
-        // Try to login with stored credentials or default
         console.log('🔐 Admin session expired, attempting re-authentication...');
         const loginResponse = await apiService.adminLogin('admin', 'admin123');
+        this.lastAuthCheck = Date.now();
         return loginResponse.success;
       }
       
+      this.lastAuthCheck = Date.now();
       return testResponse.ok;
     } catch (error) {
       console.warn('Authentication check failed:', error);
@@ -39,12 +48,25 @@ class AdminDataService {
   }
 
   async checkConnection(): Promise<boolean> {
+    const now = Date.now();
+    // Cache connection status for 10 seconds
+    if (now - this.lastConnectionCheck < 10000 && this.connectionCheckPromise) {
+      return this.connectionCheckPromise;
+    }
+    
+    this.connectionCheckPromise = this._checkConnection();
+    return this.connectionCheckPromise;
+  }
+
+  private async _checkConnection(): Promise<boolean> {
     try {
       this.isOnline = await apiService.testConnection();
+      this.lastConnectionCheck = Date.now();
       return this.isOnline;
     } catch (error) {
       console.warn('Backend connection failed:', error);
       this.isOnline = false;
+      this.lastConnectionCheck = Date.now();
       return false;
     }
   }
