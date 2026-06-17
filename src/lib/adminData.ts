@@ -285,7 +285,7 @@ export const defaultProducts: Product[] = [
         title: 'Lithium Batteries for 2W/3W Electric Vehicles',
         description:
             'High-performance lithium battery packs for 2-wheeler and 3-wheeler electric vehicles featuring active/passive advanced thermal management, quick charge capability, and built-in active balancing smart BMS for comprehensive protection.',
-        image: '/images/products/2w-3wbattery.jpg',
+        image: '/images/products/2w3wbattery.png',
         specs: ['Smart BMS', 'Quick Charge', 'Thermal Management', 'Cost-Effective', '3 Year Warranty'],
         color: 'from-teal-500 to-cyan-400',
         visible: true,
@@ -306,7 +306,7 @@ export const defaultProducts: Product[] = [
         title: 'Industrial Stackable Battery Pack',
         description:
             'High voltage battery packs available in 110 Vdc and 240 Vdc configurations. Features lightweight aluminium extrusion cabinets with over charge, under voltage, over temperature, and short circuit protection.',
-        image: '/images/products/industrialstackable.jpg',
+        image: '/images/products/industrialstackable.png',
         specs: ['110-240 Vdc', 'Lightweight', 'Stackable', 'Fuel Gauge', 'Small Footprint'],
         color: 'from-slate-500 to-gray-600',
         visible: true,
@@ -327,7 +327,7 @@ export const defaultProducts: Product[] = [
         title: 'Small Lithium Batteries for Electronic Devices',
         description:
             'Compact lithium batteries designed for a wide range of electronic devices including solar lights, LED lights, emergency lights, POS machines, ticket/receipt printers, smoke detectors, fire alarm systems, Wi-Fi modem/routers, and toys.',
-        image: '/images/products/smallelectronicdevices.jpg',
+        image: '/images/products/smallelectronicdevices.png',
         specs: ['Compact', 'Versatile', 'Multi-Device', 'Reliable'],
         color: 'from-purple-500 to-pink-400',
         visible: true,
@@ -347,7 +347,7 @@ export const defaultProducts: Product[] = [
         title: 'Energy Storage System',
         description:
             'Versatile energy storage solutions suitable for solar applications, industrial use, data centers, server rooms, and residential applications. Reliable power backup with advanced lithium battery technology.',
-        image: '/images/products/energystoragesystem.jpg',
+        image: '/images/products/energystoragesystem.png',
         specs: ['Solar Ready', 'Industrial Grade', 'Residential', 'Data Centers'],
         color: 'from-blue-500 to-cyan-400',
         visible: true,
@@ -367,7 +367,7 @@ export const defaultProducts: Product[] = [
         title: 'Off-grid Solar System',
         description:
             'Complete off-grid solar power system with lithium batteries offering prolonged lifespan. Includes LED lights, DC fan, mobile charging capabilities with long backup hours and 5-years warranty.',
-        image: '/images/products/off-gridsolarsystem.jpg',
+        image: '/images/products/off-gridsolarsystem.png',
         specs: ['Off-grid', '5-Year Warranty', 'Long Backup', 'Mobile Charging'],
         color: 'from-amber-500 to-orange-400',
         visible: true,
@@ -387,7 +387,7 @@ export const defaultProducts: Product[] = [
         title: 'Solar Smart Park Bench',
         description:
             'Enjoy your leisure time with full connectivity and power backup. Features Wi-Fi connectivity, laptop and smartphone charging, solar-powered Li-ion battery system, warm LED lights, and all-weather protection. Fully customizable.',
-        image: '/images/products/smartparkbench.jpg',
+        image: '/images/products/smartparkbench.png',
         specs: ['Wi-Fi', 'Solar Powered', 'Phone Charging', 'All-Weather', 'Customizable'],
         color: 'from-green-500 to-emerald-400',
         visible: true,
@@ -408,7 +408,7 @@ export const defaultProducts: Product[] = [
         title: 'Solar Smart Bench with Advertising Screen',
         description:
             'A bench that pays for itself with an integrated advertising screen. Features solar-powered Li-ion battery system, Wi-Fi connectivity, laptop and smartphone charging, warm LED lights, and all-weather protection.',
-        image: '/images/products/smartparkbench.jpg',
+        image: '/images/products/smartparkbench.png',
         specs: ['Advertising Screen', 'Solar Powered', 'Wi-Fi', 'Revenue Generating'],
         color: 'from-yellow-500 to-amber-400',
         visible: true,
@@ -428,7 +428,7 @@ export const defaultProducts: Product[] = [
         title: 'Portable Solar Powerhouse',
         description:
             'A portable power-house based on high-density Li-ion batteries. Perfect companion for outings, tours, picnics, and adventurous trips. Features LED dashboard, car charger, and power adapter options.',
-        image: '/images/products/powerhouse.jpeg',
+        image: '/images/products/powerhouse.png',
         specs: ['Portable', 'High-Density', 'LED Dashboard', 'Car Charger', 'Compact'],
         color: 'from-orange-500 to-red-400',
         visible: true,
@@ -448,7 +448,7 @@ export const defaultProducts: Product[] = [
         title: 'Solar Advertisement Boards',
         description:
             'Advertise your products on well-lit large screens powered by solar. Maintenance-free and long-lasting system that increases your outreach even at far-out places. Let solar take care of your electricity bill for years.',
-        image: '/images/products/advertisement.jpg',
+        image: '/images/products/advertisement.png',
         specs: ['Solar Powered', 'Maintenance Free', 'Large Screen', 'Far Outreach'],
         color: 'from-blue-500 to-indigo-400',
         visible: true,
@@ -486,7 +486,7 @@ export const defaultProducts: Product[] = [
         title: 'Solar Street Lights',
         description:
             'Lithium battery-powered street lights with integrated solar panel. Features best quality casing, over charge protection, under voltage protection, over temperature protection, short circuit protection, and 5 years warranty.',
-        image: '/images/products/solarstreetlights.jpeg',
+        image: '/images/products/solarstreetlights.png',
         specs: ['Solar Panel', '5-Year Warranty', 'Integrated Design', 'Auto Protection'],
         color: 'from-slate-500 to-gray-600',
         visible: true,
@@ -530,7 +530,7 @@ export const defaultProducts: Product[] = [
         title: 'Lithium Batteries for Telecom Sector',
         description:
             'High energy density lithium batteries designed for telecom applications. Features stackable rack-mounted design, fuel gauge, RS485/RS232 communication protocol, unique space-saving design, and advanced BMS.',
-        image: '/images/products/telecom.jpg',
+        image: '/images/products/telecom.png',
         specs: ['Rack Mounted', 'Stackable', 'RS485/RS232', 'Space Saving', 'Advanced BMS'],
         color: 'from-teal-500 to-cyan-400',
         visible: true,
@@ -552,7 +552,7 @@ export const defaultProducts: Product[] = [
         title: 'Raw Materials for Battery Pack',
         description:
             'Complete range of raw materials for battery pack manufacturing including Smart BMS (up to 24S and 77V, waterproof with balance and temperature sensor), epoxy sheets, Anderson connectors, cell holders, PVC heat shrink, nickel strips, insulation tapes, and protection circuits.',
-        image: '/images/products/rawmaterials.jpeg',
+        image: '/images/products/rawmaterials.png',
         specs: ['Smart BMS', 'Connectors', 'Cell Holders', 'Nickel Strips', 'Insulation'],
         color: 'from-gray-500 to-slate-600',
         visible: true,

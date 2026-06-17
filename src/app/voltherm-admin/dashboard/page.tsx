@@ -52,12 +52,12 @@ const SidebarItem = ({ id, label, icon: Icon, activeTab, setActiveTab, badge }: 
             onClick={() => setActiveTab(id)}
             className={`group relative flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ease-in-out ${
                 isActive
-                    ? 'bg-teal-600 text-white shadow-lg shadow-teal-500/30'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-[#E8610A] text-white shadow-lg shadow-[#E8610A]/20'
+                    : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900'
             }`}>
             <div className='flex items-center gap-3'>
                 <Icon
-                    className={`h-5 w-5 transition-colors ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-600'}`}
+                    className={`h-5 w-5 transition-colors ${isActive ? 'text-white' : 'text-neutral-400 group-hover:text-neutral-600'}`}
                 />
                 <span>{label}</span>
             </div>
@@ -65,7 +65,7 @@ const SidebarItem = ({ id, label, icon: Icon, activeTab, setActiveTab, badge }: 
             {badge > 0 && (
                 <span
                     className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold ${
-                        isActive ? 'bg-white text-teal-600' : 'bg-red-500 text-white'
+                        isActive ? 'bg-white text-[#E8610A]' : 'bg-red-500 text-white'
                     }`}>
                     {badge}
                 </span>
@@ -80,7 +80,7 @@ const SidebarItem = ({ id, label, icon: Icon, activeTab, setActiveTab, badge }: 
 
 const SidebarSection = ({ title, children }: any) => (
     <div className='mb-6'>
-        <h3 className='mb-2 px-4 text-[10px] font-bold tracking-wider text-slate-400 uppercase'>{title}</h3>
+        <h3 className='mb-2 px-4 text-[10px] font-bold tracking-wider text-neutral-400 uppercase'>{title}</h3>
         <div className='space-y-1'>{children}</div>
     </div>
 );
@@ -158,18 +158,18 @@ export default function AdminDashboard() {
     const newInquiriesCount = inquiries.filter((i) => i.status === 'new').length;
 
     return (
-        <div className='min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-teal-100 selection:text-teal-900'>
+        <div className='min-h-screen bg-[#f5f5f5] font-outfit text-neutral-900 selection:bg-[#E8610A]/10 selection:text-[#E8610A]'>
             {/* Top Header */}
-            <header className='sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-xl'>
+            <header className='sticky top-0 z-50 border-b border-neutral-200 bg-white/80 backdrop-blur-xl'>
                 <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
                     <div className='flex h-16 items-center justify-between'>
                         <div className='flex items-center gap-3'>
-                            <div className='flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 shadow-lg shadow-slate-900/20'>
-                                <span className='text-lg font-bold text-teal-400'>V</span>
+                            <div className='flex h-9 w-9 items-center justify-center rounded-xl bg-[#1a1a1a] shadow-lg shadow-black/20'>
+                                <span className='text-lg font-bold text-[#E8610A]'>V</span>
                             </div>
                             <div className='hidden sm:block'>
-                                <h1 className='text-lg leading-none font-bold text-slate-900'>Voltherm</h1>
-                                <p className='mt-0.5 text-[10px] font-semibold tracking-wider text-slate-500 uppercase'>
+                                <h1 className='text-lg leading-none font-bold text-neutral-900'>Voltherm</h1>
+                                <p className='mt-0.5 text-[10px] font-semibold tracking-wider text-neutral-500 uppercase'>
                                     Admin Portal
                                 </p>
                             </div>
@@ -183,10 +183,10 @@ export default function AdminDashboard() {
                                 </span>
                                 System Operational
                             </div>
-                            <div className='mx-2 hidden h-6 w-px bg-slate-200 md:block'></div>
+                            <div className='mx-2 hidden h-6 w-px bg-neutral-200 md:block'></div>
                             <button
                                 onClick={handleLogout}
-                                className='flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-red-50 hover:text-red-600'>
+                                className='flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-neutral-600 transition-colors hover:bg-red-50 hover:text-red-600'>
                                 <LogOut className='h-4 w-4' />
                                 <span className='hidden sm:inline'>Logout</span>
                             </button>
@@ -199,15 +199,15 @@ export default function AdminDashboard() {
                 <div className='grid grid-cols-1 gap-8 lg:grid-cols-12'>
                     {/* Sidebar */}
                     <div className='lg:col-span-3'>
-                        <div className='sticky top-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'>
+                        <div className='sticky top-24 rounded-3xl border border-neutral-200 bg-white p-4 shadow-md'>
                             {/* Profile Snippet */}
-                            <div className='mb-6 flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3'>
-                                <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700'>
+                            <div className='mb-6 flex items-center gap-3 rounded-xl border border-neutral-100 bg-neutral-50 p-3'>
+                                <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8610A]/10 text-[#E8610A]'>
                                     <User className='h-5 w-5' />
                                 </div>
                                 <div className='overflow-hidden'>
-                                    <p className='truncate text-sm font-bold text-slate-900'>{adminUsername}</p>
-                                    <p className='truncate text-xs text-slate-500'>admin@voltherm.com</p>
+                                    <p className='truncate text-sm font-bold text-neutral-900'>{adminUsername}</p>
+                                    <p className='truncate text-xs text-neutral-500'>admin@voltherm.com</p>
                                 </div>
                             </div>
 
@@ -273,10 +273,10 @@ export default function AdminDashboard() {
                             </nav>
 
                             {/* Quick Actions Footer */}
-                            <div className='mt-4 border-t border-slate-100 pt-4'>
+                            <div className='mt-4 border-t border-neutral-100 pt-4'>
                                 <button
                                     onClick={() => window.open('/store', '_blank')}
-                                    className='flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900'>
+                                    className='flex w-full items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2 text-xs font-semibold text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-900'>
                                     View Live Store <ArrowUpRight className='h-3 w-3' />
                                 </button>
                             </div>
@@ -548,55 +548,55 @@ export default function AdminDashboard() {
 function OverviewTab({ products, inquiries, certificates, setActiveTab }: any) {
     return (
         <div className='animate-in fade-in space-y-6'>
-            <div className='relative overflow-hidden rounded-2xl bg-slate-900 p-8 text-white shadow-xl shadow-slate-900/10'>
+            <div className='relative overflow-hidden rounded-3xl bg-[#1a1a1a] p-8 text-white shadow-xl shadow-black/10'>
                 <div className='relative z-10'>
                     <h2 className='text-2xl font-bold'>Welcome back, Admin</h2>
-                    <p className='mt-1 mb-6 max-w-lg text-slate-400'>
+                    <p className='mt-1 mb-6 max-w-lg text-neutral-400'>
                         You have {inquiries.length} total inquiries and {products.length} active products listed in your
                         store.
                     </p>
                     <button
                         onClick={() => setActiveTab('products')}
-                        className='rounded-lg bg-teal-500 px-6 py-2 font-bold text-white transition-colors hover:bg-teal-400'>
+                        className='rounded-xl bg-[#E8610A] px-6 py-2 font-bold text-white transition-colors hover:bg-[#E8610A]'>
                         Manage Inventory
                     </button>
                 </div>
-                <div className='absolute top-0 right-0 h-full w-1/3 bg-linear-to-l from-teal-500/20 to-transparent'></div>
+                <div className='absolute top-0 right-0 h-full w-1/3 bg-linear-to-l from-[#E8610A]/20 to-transparent'></div>
             </div>
 
             <div className='grid grid-cols-1 gap-6 md:grid-cols-3'>
                 <div
                     onClick={() => setActiveTab('inquiries')}
-                    className='group cursor-pointer rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:shadow-md'>
+                    className='group cursor-pointer rounded-xl border border-neutral-200 bg-white p-6 shadow-md transition-all hover:shadow-md'>
                     <div className='mb-4 flex items-start justify-between'>
-                        <div className='rounded-lg bg-amber-50 p-3 transition-colors group-hover:bg-amber-100'>
+                        <div className='rounded-xl bg-amber-50 p-3 transition-colors group-hover:bg-amber-100'>
                             <Mail className='h-6 w-6 text-amber-600' />
                         </div>
                     </div>
-                    <p className='text-3xl font-bold text-slate-900'>{inquiries.length}</p>
-                    <p className='text-sm font-medium text-slate-500'>Inquiries</p>
+                    <p className='text-3xl font-bold text-neutral-900'>{inquiries.length}</p>
+                    <p className='text-sm font-medium text-neutral-500'>Inquiries</p>
                 </div>
                 <div
                     onClick={() => setActiveTab('products')}
-                    className='group cursor-pointer rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:shadow-md'>
+                    className='group cursor-pointer rounded-xl border border-neutral-200 bg-white p-6 shadow-md transition-all hover:shadow-md'>
                     <div className='mb-4 flex items-start justify-between'>
-                        <div className='rounded-lg bg-teal-50 p-3 transition-colors group-hover:bg-teal-100'>
-                            <Package className='h-6 w-6 text-teal-600' />
+                        <div className='rounded-xl bg-[#E8610A]/5 p-3 transition-colors group-hover:bg-[#E8610A]/10'>
+                            <Package className='h-6 w-6 text-[#E8610A]' />
                         </div>
                     </div>
-                    <p className='text-3xl font-bold text-slate-900'>{products.length}</p>
-                    <p className='text-sm font-medium text-slate-500'>Products</p>
+                    <p className='text-3xl font-bold text-neutral-900'>{products.length}</p>
+                    <p className='text-sm font-medium text-neutral-500'>Products</p>
                 </div>
                 <div
                     onClick={() => setActiveTab('certificates')}
-                    className='group cursor-pointer rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:shadow-md'>
+                    className='group cursor-pointer rounded-xl border border-neutral-200 bg-white p-6 shadow-md transition-all hover:shadow-md'>
                     <div className='mb-4 flex items-start justify-between'>
-                        <div className='rounded-lg bg-blue-50 p-3 transition-colors group-hover:bg-blue-100'>
+                        <div className='rounded-xl bg-blue-50 p-3 transition-colors group-hover:bg-blue-100'>
                             <ImageIcon className='h-6 w-6 text-blue-600' />
                         </div>
                     </div>
-                    <p className='text-3xl font-bold text-slate-900'>{certificates.length}</p>
-                    <p className='text-sm font-medium text-slate-500'>Certificates</p>
+                    <p className='text-3xl font-bold text-neutral-900'>{certificates.length}</p>
+                    <p className='text-sm font-medium text-neutral-500'>Certificates</p>
                 </div>
             </div>
         </div>
@@ -798,36 +798,36 @@ function SettingsTab() {
     return (
         <div className='space-y-6'>
             {/* Header */}
-            <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm'>
-                <h1 className='text-3xl font-bold text-slate-900'>Account Settings</h1>
-                <p className='mt-2 text-slate-600'>Manage your admin credentials, security, and email settings</p>
+            <div className='rounded-3xl border border-neutral-200 bg-white p-6 shadow-md'>
+                <h1 className='text-3xl font-bold text-neutral-900'>Account Settings</h1>
+                <p className='mt-2 text-neutral-600'>Manage your admin credentials, security, and email settings</p>
             </div>
 
             {/* Current Credentials Display */}
-            <div className='rounded-2xl border border-teal-200 bg-gradient-to-r from-teal-50 to-blue-50 p-6'>
-                <h2 className='mb-4 flex items-center gap-2 text-lg font-bold text-slate-900'>
-                    <User className='h-5 w-5 text-teal-600' />
+            <div className='rounded-3xl border border-[#E8610A]/20 bg-gradient-to-r from-[#E8610A]/5 to-blue-50 p-6'>
+                <h2 className='mb-4 flex items-center gap-2 text-lg font-bold text-neutral-900'>
+                    <User className='h-5 w-5 text-[#E8610A]' />
                     Current Credentials
                 </h2>
                 <div className='grid gap-4 md:grid-cols-2'>
-                    <div className='rounded-lg border border-slate-200 bg-white p-4'>
-                        <p className='mb-1 text-xs text-slate-600'>Username</p>
-                        <p className='text-lg font-bold text-slate-900'>{adminId}</p>
+                    <div className='rounded-xl border border-neutral-200 bg-white p-4'>
+                        <p className='mb-1 text-xs text-neutral-600'>Username</p>
+                        <p className='text-lg font-bold text-neutral-900'>{adminId}</p>
                     </div>
-                    <div className='rounded-lg border border-slate-200 bg-white p-4'>
-                        <p className='mb-1 text-xs text-slate-600'>Password</p>
-                        <p className='text-lg font-bold text-slate-900'>••••••••</p>
+                    <div className='rounded-xl border border-neutral-200 bg-white p-4'>
+                        <p className='mb-1 text-xs text-neutral-600'>Password</p>
+                        <p className='text-lg font-bold text-neutral-900'>••••••••</p>
                     </div>
                 </div>
             </div>
 
             {/* Change Password Section */}
-            <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm'>
-                <h2 className='mb-6 text-2xl font-bold text-slate-900'>Change Password</h2>
+            <div className='rounded-3xl border border-neutral-200 bg-white p-6 shadow-md'>
+                <h2 className='mb-6 text-2xl font-bold text-neutral-900'>Change Password</h2>
                 <div className='max-w-md space-y-4'>
                     {/* Current Password */}
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>Current Password</label>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>Current Password</label>
                         <div className='relative'>
                             <input
                                 type={showCurrentPassword ? 'text' : 'password'}
@@ -835,12 +835,12 @@ function SettingsTab() {
                                 onChange={(e) => setCurrentPassword(e.target.value)}
                                 placeholder='Enter current password'
                                 disabled={otpSent}
-                                className='w-full rounded-lg border border-slate-300 px-4 py-3 pr-12 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500 disabled:bg-slate-100'
+                                className='w-full rounded-xl border border-neutral-300 px-4 py-3 pr-12 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A] disabled:bg-neutral-100'
                             />
                             <button
                                 type='button'
                                 onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                                className='absolute top-1/2 right-3 -translate-y-1/2 text-slate-400 hover:text-slate-600'>
+                                className='absolute top-1/2 right-3 -translate-y-1/2 text-neutral-400 hover:text-neutral-600'>
                                 {showCurrentPassword ? <EyeOff className='h-5 w-5' /> : <Eye className='h-5 w-5' />}
                             </button>
                         </div>
@@ -848,7 +848,7 @@ function SettingsTab() {
 
                     {/* New Password */}
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>New Password</label>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>New Password</label>
                         <div className='relative'>
                             <input
                                 type={showNewPassword ? 'text' : 'password'}
@@ -856,12 +856,12 @@ function SettingsTab() {
                                 onChange={(e) => setNewPassword(e.target.value)}
                                 placeholder='Enter new password (min 8 characters)'
                                 disabled={otpSent}
-                                className='w-full rounded-lg border border-slate-300 px-4 py-3 pr-12 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500 disabled:bg-slate-100'
+                                className='w-full rounded-xl border border-neutral-300 px-4 py-3 pr-12 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A] disabled:bg-neutral-100'
                             />
                             <button
                                 type='button'
                                 onClick={() => setShowNewPassword(!showNewPassword)}
-                                className='absolute top-1/2 right-3 -translate-y-1/2 text-slate-400 hover:text-slate-600'>
+                                className='absolute top-1/2 right-3 -translate-y-1/2 text-neutral-400 hover:text-neutral-600'>
                                 {showNewPassword ? <EyeOff className='h-5 w-5' /> : <Eye className='h-5 w-5' />}
                             </button>
                         </div>
@@ -872,14 +872,14 @@ function SettingsTab() {
 
                     {/* Confirm Password */}
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>Confirm New Password</label>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>Confirm New Password</label>
                         <input
                             type='password'
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
                             placeholder='Confirm new password'
                             disabled={otpSent}
-                            className='w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500 disabled:bg-slate-100'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-3 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A] disabled:bg-neutral-100'
                         />
                         {confirmPassword && newPassword !== confirmPassword && (
                             <p className='mt-1 text-xs text-red-600'>Passwords do not match</p>
@@ -889,14 +889,14 @@ function SettingsTab() {
                     {/* OTP Field (shown after initiating) */}
                     {otpSent && (
                         <div>
-                            <label className='mb-2 block text-sm font-semibold text-slate-700'>Enter OTP</label>
+                            <label className='mb-2 block text-sm font-semibold text-neutral-700'>Enter OTP</label>
                             <input
                                 type='text'
                                 value={otp}
                                 onChange={(e) => setOtp(e.target.value)}
                                 placeholder='Enter 6-digit OTP from email'
                                 maxLength={6}
-                                className='w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                                className='w-full rounded-xl border border-neutral-300 px-4 py-3 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                             />
                             <p className='mt-1 text-xs text-blue-600'>Check your email for the OTP code</p>
                         </div>
@@ -904,7 +904,7 @@ function SettingsTab() {
 
                     <button
                         onClick={handleChangePassword}
-                        className='flex w-full items-center justify-center gap-2 rounded-lg bg-teal-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-teal-700'>
+                        className='flex w-full items-center justify-center gap-2 rounded-xl bg-[#E8610A] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#c44d08]'>
                         <Save className='h-5 w-5' />
                         {otpSent ? 'Verify OTP & Update Password' : 'Send OTP'}
                     </button>
@@ -915,7 +915,7 @@ function SettingsTab() {
                                 setOtpSent(false);
                                 setOtp('');
                             }}
-                            className='w-full text-sm text-slate-600 hover:text-slate-900'>
+                            className='w-full text-sm text-neutral-600 hover:text-neutral-900'>
                             Cancel and start over
                         </button>
                     )}
@@ -923,24 +923,24 @@ function SettingsTab() {
             </div>
 
             {/* Change Username Section */}
-            <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm'>
-                <h2 className='mb-6 text-2xl font-bold text-slate-900'>Change Username</h2>
+            <div className='rounded-3xl border border-neutral-200 bg-white p-6 shadow-md'>
+                <h2 className='mb-6 text-2xl font-bold text-neutral-900'>Change Username</h2>
                 <div className='max-w-md space-y-4'>
                     {/* Verify Password */}
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>Verify Password</label>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>Verify Password</label>
                         <div className='relative'>
                             <input
                                 type={showVerifyPassword ? 'text' : 'password'}
                                 value={verifyPassword}
                                 onChange={(e) => setVerifyPassword(e.target.value)}
                                 placeholder='Enter your password to verify'
-                                className='w-full rounded-lg border border-slate-300 px-4 py-3 pr-12 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                                className='w-full rounded-xl border border-neutral-300 px-4 py-3 pr-12 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                             />
                             <button
                                 type='button'
                                 onClick={() => setShowVerifyPassword(!showVerifyPassword)}
-                                className='absolute top-1/2 right-3 -translate-y-1/2 text-slate-400 hover:text-slate-600'>
+                                className='absolute top-1/2 right-3 -translate-y-1/2 text-neutral-400 hover:text-neutral-600'>
                                 {showVerifyPassword ? <EyeOff className='h-5 w-5' /> : <Eye className='h-5 w-5' />}
                             </button>
                         </div>
@@ -948,13 +948,13 @@ function SettingsTab() {
 
                     {/* New Username */}
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>New Username</label>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>New Username</label>
                         <input
                             type='text'
                             value={newUsername}
                             onChange={(e) => setNewUsername(e.target.value)}
                             placeholder='Enter new username (min 3 characters)'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-3 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                         />
                         {newUsername && newUsername.length < 3 && (
                             <p className='mt-1 text-xs text-red-600'>Username must be at least 3 characters</p>
@@ -963,7 +963,7 @@ function SettingsTab() {
 
                     <button
                         onClick={handleChangeUsername}
-                        className='flex w-full items-center justify-center gap-2 rounded-lg bg-teal-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-teal-700'>
+                        className='flex w-full items-center justify-center gap-2 rounded-xl bg-[#E8610A] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#c44d08]'>
                         <Save className='h-5 w-5' />
                         Update Username
                     </button>
@@ -971,63 +971,63 @@ function SettingsTab() {
             </div>
 
             {/* Email Settings Section */}
-            <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm'>
-                <h2 className='mb-6 text-2xl font-bold text-slate-900'>Email Settings</h2>
+            <div className='rounded-3xl border border-neutral-200 bg-white p-6 shadow-md'>
+                <h2 className='mb-6 text-2xl font-bold text-neutral-900'>Email Settings</h2>
                 
                 {/* Receiver Email */}
                 <div className='mb-6 max-w-md space-y-4'>
-                    <h3 className='text-lg font-semibold text-slate-900'>Receiver Email</h3>
-                    <p className='text-sm text-slate-600'>Email address that receives inquiry notifications and OTP codes</p>
+                    <h3 className='text-lg font-semibold text-neutral-900'>Receiver Email</h3>
+                    <p className='text-sm text-neutral-600'>Email address that receives inquiry notifications and OTP codes</p>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>New Receiver Email</label>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>New Receiver Email</label>
                         <input
                             type='email'
                             value={receiverEmail}
                             onChange={(e) => setReceiverEmail(e.target.value)}
                             placeholder='company@voltherm.com'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-3 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                         />
                     </div>
                     <button
                         onClick={handleUpdateReceiverEmail}
-                        className='flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700'>
+                        className='flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700'>
                         <Save className='h-5 w-5' />
                         Update Receiver Email
                     </button>
                 </div>
 
-                <div className='mb-6 border-t border-slate-200'></div>
+                <div className='mb-6 border-t border-neutral-200'></div>
 
                 {/* Sender Email */}
                 <div className='max-w-md space-y-4'>
-                    <h3 className='text-lg font-semibold text-slate-900'>Sender Email (SMTP)</h3>
-                    <p className='text-sm text-slate-600'>Email address used to send emails from the system</p>
+                    <h3 className='text-lg font-semibold text-neutral-900'>Sender Email (SMTP)</h3>
+                    <p className='text-sm text-neutral-600'>Email address used to send emails from the system</p>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>Sender Email</label>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>Sender Email</label>
                         <input
                             type='email'
                             value={senderEmail}
                             onChange={(e) => setSenderEmail(e.target.value)}
                             placeholder='sender@gmail.com'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-3 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                         />
                     </div>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>App Password</label>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>App Password</label>
                         <input
                             type='password'
                             value={appPassword}
                             onChange={(e) => setAppPassword(e.target.value)}
                             placeholder='abcd efgh ijkl mnop'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-3 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                         />
-                        <p className='mt-1 text-xs text-slate-500'>
+                        <p className='mt-1 text-xs text-neutral-500'>
                             For Gmail: Enable 2FA, then generate an App Password in Google Account Settings
                         </p>
                     </div>
                     <button
                         onClick={handleUpdateSenderEmail}
-                        className='flex w-full items-center justify-center gap-2 rounded-lg bg-purple-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-purple-700'>
+                        className='flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-purple-700'>
                         <Save className='h-5 w-5' />
                         Update Sender Email & Credentials
                     </button>
@@ -1035,7 +1035,7 @@ function SettingsTab() {
             </div>
 
             {/* Info Notice */}
-            <div className='rounded-2xl border border-blue-200 bg-blue-50 p-6'>
+            <div className='rounded-3xl border border-blue-200 bg-blue-50 p-6'>
                 <div className='flex gap-3'>
                     <AlertCircle className='mt-0.5 h-5 w-5 shrink-0 text-blue-600' />
                     <div>
@@ -1163,13 +1163,13 @@ function ProductsTab({
 
     if (editingProduct || isAddingProduct) {
         return (
-            <div className='max-w-4xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm'>
+            <div className='max-w-4xl rounded-3xl border border-neutral-200 bg-white p-8 shadow-md'>
                 <div className='mb-8 flex items-center justify-between'>
                     <div>
-                        <h3 className='text-2xl font-bold text-slate-900'>
+                        <h3 className='text-2xl font-bold text-neutral-900'>
                             {editingProduct ? 'Edit Product' : 'Add New Product'}
                         </h3>
-                        <p className='mt-1 text-sm text-slate-500'>
+                        <p className='mt-1 text-sm text-neutral-500'>
                             Fill in all required fields to create or update a product
                         </p>
                     </div>
@@ -1178,7 +1178,7 @@ function ProductsTab({
                             setEditingProduct(null);
                             setIsAddingProduct(false);
                         }}
-                        className='rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600'>
+                        className='rounded-xl p-2 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-600'>
                         <X className='h-6 w-6' />
                     </button>
                 </div>
@@ -1196,37 +1196,37 @@ function ProductsTab({
                     await onSave(updatedFormData, imageFile || undefined, pdfFile || undefined);
                 }} className='space-y-6'>
                     {/* Basic Information */}
-                    <div className='border-b border-slate-200 pb-6'>
-                        <h4 className='mb-4 text-sm font-bold tracking-wider text-slate-700 uppercase'>
+                    <div className='border-b border-neutral-200 pb-6'>
+                        <h4 className='mb-4 text-sm font-bold tracking-wider text-neutral-700 uppercase'>
                             Basic Information
                         </h4>
                         <div className='space-y-4'>
                             <div>
-                                <label className='mb-2 block text-sm font-medium text-slate-700'>Product Title *</label>
+                                <label className='mb-2 block text-sm font-medium text-neutral-700'>Product Title *</label>
                                 <input
                                     type='text'
                                     placeholder='Enter product name'
                                     value={formData.title}
                                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                                    className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                                    className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                                     required
                                 />
                             </div>
 
                             <div>
-                                <label className='mb-2 block text-sm font-medium text-slate-700'>Description *</label>
+                                <label className='mb-2 block text-sm font-medium text-neutral-700'>Description *</label>
                                 <textarea
                                     placeholder='Enter detailed product description'
                                     value={formData.description}
                                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                                     rows={3}
-                                    className='w-full resize-none rounded-lg border border-slate-300 px-4 py-2 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                                    className='w-full resize-none rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                                     required
                                 />
                             </div>
 
                             <div>
-                                <label className='mb-2 block text-sm font-medium text-slate-700'>Product Image *</label>
+                                <label className='mb-2 block text-sm font-medium text-neutral-700'>Product Image *</label>
                                 <div className='space-y-3'>
                                     <input
                                         type='file'
@@ -1242,14 +1242,14 @@ function ProductsTab({
                                                 reader.readAsDataURL(file);
                                             }
                                         }}
-                                        className='w-full cursor-pointer rounded-lg border border-slate-300 px-4 py-3 text-slate-900 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-teal-600 file:px-4 file:py-2 file:text-sm file:font-bold file:text-white file:transition-colors hover:file:bg-teal-700 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                                        className='w-full cursor-pointer rounded-xl border border-neutral-300 px-4 py-3 text-neutral-900 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#E8610A] file:px-4 file:py-2 file:text-sm file:font-bold file:text-white file:transition-colors hover:file:bg-[#c44d08] focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                                     />
                                     {formData.image && (
                                         <div className='relative inline-block'>
                                             <img
                                                 src={formData.image}
                                                 alt='Preview'
-                                                className='h-auto max-w-48 rounded-lg border border-slate-200 shadow-sm'
+                                                className='h-auto max-w-48 rounded-xl border border-neutral-200 shadow-md'
                                             />
                                             <button
                                                 type='button'
@@ -1266,7 +1266,7 @@ function ProductsTab({
                             </div>
 
                             <div>
-                                <label className='mb-2 block text-sm font-medium text-slate-700'>Product Datasheet (PDF/DOC)</label>
+                                <label className='mb-2 block text-sm font-medium text-neutral-700'>Product Datasheet (PDF/DOC)</label>
                                 <div className='space-y-3'>
                                     <input
                                         type='file'
@@ -1277,16 +1277,16 @@ function ProductsTab({
                                                 setPdfFile(file);
                                             }
                                         }}
-                                        className='w-full cursor-pointer rounded-lg border border-slate-300 px-4 py-3 text-slate-900 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-amber-600 file:px-4 file:py-2 file:text-sm file:font-bold file:text-white file:transition-colors hover:file:bg-amber-700 focus:border-transparent focus:ring-2 focus:ring-amber-500'
+                                        className='w-full cursor-pointer rounded-xl border border-neutral-300 px-4 py-3 text-neutral-900 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-amber-600 file:px-4 file:py-2 file:text-sm file:font-bold file:text-white file:transition-colors hover:file:bg-amber-700 focus:border-transparent focus:ring-2 focus:ring-amber-500'
                                     />
                                     {pdfFile && (
-                                        <div className='flex items-center space-x-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2'>
+                                        <div className='flex items-center space-x-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2'>
                                             <div className='text-amber-600'>
                                                 <svg className='h-5 w-5' fill='currentColor' viewBox='0 0 20 20'>
                                                     <path fillRule='evenodd' d='M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z' clipRule='evenodd' />
                                                 </svg>
                                             </div>
-                                            <span className='flex-1 text-sm text-slate-700 truncate'>{pdfFile.name}</span>
+                                            <span className='flex-1 text-sm text-neutral-700 truncate'>{pdfFile.name}</span>
                                             <button
                                                 type='button'
                                                 onClick={() => setPdfFile(null)}
@@ -1301,13 +1301,13 @@ function ProductsTab({
                     </div>
 
                     {/* Specifications */}
-                    <div className='border-b border-slate-200 pb-6'>
-                        <h4 className='mb-4 text-sm font-bold tracking-wider text-slate-700 uppercase'>
+                    <div className='border-b border-neutral-200 pb-6'>
+                        <h4 className='mb-4 text-sm font-bold tracking-wider text-neutral-700 uppercase'>
                             Specifications
                         </h4>
                         <div className='space-y-4'>
                             <div>
-                                <label className='mb-2 block text-sm font-medium text-slate-700'>
+                                <label className='mb-2 block text-sm font-medium text-neutral-700'>
                                     Quick Specs (comma-separated)
                                 </label>
                                 <input
@@ -1315,13 +1315,13 @@ function ProductsTab({
                                     placeholder='e.g., Portable, Compact, Lightweight'
                                     value={quickSpecsInput}
                                     onChange={(e) => setQuickSpecsInput(e.target.value)}
-                                    className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                                    className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                                 />
                             </div>
 
                             <div className='grid grid-cols-1 gap-4'>
                                 <div>
-                                    <label className='mb-2 block text-sm font-medium text-slate-700'>Price *</label>
+                                    <label className='mb-2 block text-sm font-medium text-neutral-700'>Price *</label>
                                     <input
                                         type='number'
                                         placeholder='e.g., 50000'
@@ -1332,7 +1332,7 @@ function ProductsTab({
                                                 price: e.target.value ? Number(e.target.value) : undefined
                                             })
                                         }
-                                        className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                                        className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                                         required
                                     />
                                 </div>
@@ -1341,9 +1341,9 @@ function ProductsTab({
                     </div>
 
                     {/* Technical Specs */}
-                    <div className='border-b border-slate-200 pb-6'>
+                    <div className='border-b border-neutral-200 pb-6'>
                         <div className='mb-4 flex items-center justify-between'>
-                            <h4 className='text-sm font-bold tracking-wider text-slate-700 uppercase'>
+                            <h4 className='text-sm font-bold tracking-wider text-neutral-700 uppercase'>
                                 Technical Specifications (Max 6, 4 Required)
                             </h4>
                             <button
@@ -1358,7 +1358,7 @@ function ProductsTab({
                                     }
                                 }}
                                 disabled={(formData.technicalSpecs || []).length >= 6}
-                                className='flex items-center gap-1 rounded-lg bg-teal-100 px-3 py-1.5 text-sm font-medium text-teal-600 transition-colors hover:bg-teal-200 disabled:cursor-not-allowed disabled:opacity-50'>
+                                className='flex items-center gap-1 rounded-xl bg-[#E8610A]/10 px-3 py-1.5 text-sm font-medium text-[#E8610A] transition-colors hover:bg-[#E8610A]/10 disabled:cursor-not-allowed disabled:opacity-50'>
                                 <Plus className='h-4 w-4' /> Add Spec
                             </button>
                         </div>
@@ -1379,7 +1379,7 @@ function ProductsTab({
                                                     updated[idx] = { ...updated[idx], key: e.target.value };
                                                     setFormData({ ...formData, technicalSpecs: updated });
                                                 }}
-                                                className={`flex-1 rounded-lg border border-slate-300 px-4 py-2 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500 ${isFirstTwo ? 'font-semibold' : ''}`}
+                                                className={`flex-1 rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A] ${isFirstTwo ? 'font-semibold' : ''}`}
                                                 required={isRequired}
                                             />
                                             <input
@@ -1391,7 +1391,7 @@ function ProductsTab({
                                                     updated[idx] = { ...updated[idx], value: e.target.value };
                                                     setFormData({ ...formData, technicalSpecs: updated });
                                                 }}
-                                                className={`flex-1 rounded-lg border border-slate-300 px-4 py-2 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500 ${isFirstTwo ? 'font-semibold' : ''}`}
+                                                className={`flex-1 rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A] ${isFirstTwo ? 'font-semibold' : ''}`}
                                                 required={isRequired}
                                             />
                                             {isFirstTwo && (
@@ -1399,12 +1399,12 @@ function ProductsTab({
                                                     <button
                                                         type='button'
                                                         onClick={() => setShowSpecInfo(showSpecInfo === idx ? null : idx)}
-                                                        className='rounded-lg px-3 py-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700'>
+                                                        className='rounded-xl px-3 py-2 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-700'>
                                                         <Info className='h-4 w-4' />
                                                     </button>
                                                     {showSpecInfo === idx && (
-                                                        <div className='absolute right-0 top-full mt-1 w-48 rounded-lg border border-slate-200 bg-white p-3 shadow-lg z-10'>
-                                                            <p className='text-xs text-slate-700'>
+                                                        <div className='absolute right-0 top-full mt-1 w-48 rounded-xl border border-neutral-200 bg-white p-3 shadow-lg z-10'>
+                                                            <p className='text-xs text-neutral-700'>
                                                                 These are essential technical specifications for your product. Please fill in accurate values.
                                                             </p>
                                                         </div>
@@ -1420,7 +1420,7 @@ function ProductsTab({
                                                         );
                                                         setFormData({ ...formData, technicalSpecs: updated });
                                                     }}
-                                                    className='rounded-lg px-3 py-2 text-red-600 transition-colors hover:bg-red-50'>
+                                                    className='rounded-xl px-3 py-2 text-red-600 transition-colors hover:bg-red-50'>
                                                     <Trash2 className='h-4 w-4' />
                                                 </button>
                                             )}
@@ -1431,7 +1431,7 @@ function ProductsTab({
                                             )}
                                         </div>
                                         {idx === 1 && (
-                                            <div className='my-3 border-t border-slate-300'></div>
+                                            <div className='my-3 border-t border-neutral-300'></div>
                                         )}
                                     </div>
                                 );
@@ -1440,13 +1440,13 @@ function ProductsTab({
                     </div>
 
                     {/* Category & Status */}
-                    <div className='border-b border-slate-200 pb-6'>
-                        <h4 className='mb-4 text-sm font-bold tracking-wider text-slate-700 uppercase'>
+                    <div className='border-b border-neutral-200 pb-6'>
+                        <h4 className='mb-4 text-sm font-bold tracking-wider text-neutral-700 uppercase'>
                             Category & Status
                         </h4>
                         <div className='space-y-4'>
                             <div>
-                                <label className='mb-2 block text-sm font-medium text-slate-700'>Category</label>
+                                <label className='mb-2 block text-sm font-medium text-neutral-700'>Category</label>
                                 <select
                                     value={formData.subCategoryId || formData.categoryId || ''}
                                     onChange={(e) =>
@@ -1456,7 +1456,7 @@ function ProductsTab({
                                             categoryId: e.target.value || undefined
                                         })
                                     }
-                                    className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500'>
+                                    className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'>
                                     <option value=''>Select a category...</option>
                                     {mainCategories.map((mainCat: MainCategory) => {
                                         const subCats = categories.filter(
@@ -1477,31 +1477,31 @@ function ProductsTab({
                             </div>
 
                             <div className='grid grid-cols-2 gap-4'>
-                                <label className='flex cursor-pointer items-center gap-3 rounded-lg border border-slate-300 p-3 transition-colors hover:bg-slate-50'>
+                                <label className='flex cursor-pointer items-center gap-3 rounded-xl border border-neutral-300 p-3 transition-colors hover:bg-neutral-50'>
                                     <input
                                         type='checkbox'
                                         checked={formData.featured}
                                         onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
-                                        className='h-4 w-4 rounded border-slate-300 text-teal-600'
+                                        className='h-4 w-4 rounded border-neutral-300 text-[#E8610A]'
                                     />
                                     <div>
-                                        <span className='font-medium text-slate-700'>⭐ Featured</span>
-                                        <p className='text-xs text-slate-500'>Show on homepage slider</p>
+                                        <span className='font-medium text-neutral-700'>⭐ Featured</span>
+                                        <p className='text-xs text-neutral-500'>Show on homepage slider</p>
                                     </div>
                                 </label>
 
-                                <label className='flex cursor-pointer items-center gap-3 rounded-lg border border-slate-300 p-3 transition-colors hover:bg-slate-50'>
+                                <label className='flex cursor-pointer items-center gap-3 rounded-xl border border-neutral-300 p-3 transition-colors hover:bg-neutral-50'>
                                     <input
                                         type='checkbox'
                                         checked={formData.available !== false}
                                         onChange={(e) =>
                                             setFormData({ ...formData, available: e.target.checked ? true : false })
                                         }
-                                        className='h-4 w-4 rounded border-slate-300 text-teal-600'
+                                        className='h-4 w-4 rounded border-neutral-300 text-[#E8610A]'
                                     />
                                     <div>
-                                        <span className='font-medium text-slate-700'>📦 Available</span>
-                                        <p className='text-xs text-slate-500'>Product is in stock</p>
+                                        <span className='font-medium text-neutral-700'>📦 Available</span>
+                                        <p className='text-xs text-neutral-500'>Product is in stock</p>
                                     </div>
                                 </label>
                             </div>
@@ -1512,7 +1512,7 @@ function ProductsTab({
                     <div className='flex gap-3 pt-6'>
                         <button
                             type='submit'
-                            className='flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-teal-600 to-cyan-600 px-4 py-3 font-medium text-white transition-all hover:shadow-lg'>
+                            className='flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#E8610A] hover:bg-[#d05608] px-4 py-3 font-medium text-white transition-all hover:shadow-lg'>
                             <Save className='h-4 w-4' />
                             {editingProduct ? 'Update Product' : 'Create Product'}
                         </button>
@@ -1522,7 +1522,7 @@ function ProductsTab({
                                 setEditingProduct(null);
                                 setIsAddingProduct(false);
                             }}
-                            className='rounded-lg bg-slate-200 px-4 py-3 font-medium text-slate-700 transition-colors hover:bg-slate-300'>
+                            className='rounded-xl bg-neutral-200 px-4 py-3 font-medium text-neutral-700 transition-colors hover:bg-neutral-300'>
                             Cancel
                         </button>
                     </div>
@@ -1535,8 +1535,8 @@ function ProductsTab({
         <div className='space-y-6'>
             <div className='flex items-center justify-between'>
                 <div>
-                    <h2 className='text-3xl font-bold text-slate-900'>Products</h2>
-                    <p className='mt-1 text-sm text-slate-600'>
+                    <h2 className='text-3xl font-bold text-neutral-900'>Products</h2>
+                    <p className='mt-1 text-sm text-neutral-600'>
                         {filteredProducts.length} of {products.length} products
                     </p>
                 </div>
@@ -1553,13 +1553,13 @@ function ProductsTab({
                                 }
                             }}
                             disabled={isSaving}
-                            className='flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 font-medium text-white transition-all hover:bg-teal-800 disabled:opacity-60'>
+                            className='flex items-center gap-2 rounded-xl bg-[#c44d08] px-4 py-2.5 font-medium text-white transition-all hover:bg-[#c44d08] disabled:opacity-60'>
                             {isSaving ? 'Saving...' : 'Save Changes'}
                         </button>
                     )}
                     <button
                         onClick={() => setIsAddingProduct(true)}
-                        className='flex items-center gap-2 rounded-lg bg-gradient-to-r from-teal-600 to-cyan-600 px-4 py-2.5 font-medium text-white transition-all hover:shadow-lg'>
+                        className='flex items-center gap-2 rounded-xl bg-[#E8610A] hover:bg-[#d05608] px-4 py-2.5 font-medium text-white transition-all hover:shadow-lg'>
                         <Plus className='h-4 w-4' />
                         Add Product
                     </button>
@@ -1567,22 +1567,22 @@ function ProductsTab({
             </div>
 
             {/* Search Bar */}
-            <div className='rounded-xl border border-slate-200 bg-white p-4'>
+            <div className='rounded-xl border border-neutral-200 bg-white p-4'>
                 <input
                     type='text'
                     placeholder='Search products by name or description...'
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                    className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900 focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                 />
             </div>
 
             {/* Products Grid */}
             {filteredProducts.length === 0 ? (
-                <div className='rounded-xl border border-slate-200 bg-white p-12 text-center'>
-                    <Package className='mx-auto mb-4 h-16 w-16 text-slate-300' />
-                    <h3 className='mb-2 text-xl font-bold text-slate-900'>No products found</h3>
-                    <p className='text-slate-600'>
+                <div className='rounded-xl border border-neutral-200 bg-white p-12 text-center'>
+                    <Package className='mx-auto mb-4 h-16 w-16 text-neutral-300' />
+                    <h3 className='mb-2 text-xl font-bold text-neutral-900'>No products found</h3>
+                    <p className='text-neutral-600'>
                         {searchQuery ? 'Try a different search term' : 'Create your first product to get started'}
                     </p>
                 </div>
@@ -1591,11 +1591,11 @@ function ProductsTab({
                     {filteredProducts.map((product: Product) => (
                         <div
                             key={product.id}
-                            className='overflow-hidden rounded-xl border border-slate-200 bg-white transition-all hover:border-teal-300 hover:shadow-md'>
+                            className='overflow-hidden rounded-xl border border-neutral-200 bg-white transition-all hover:border-[#E8610A]/30 hover:shadow-md'>
                             <div className='flex items-center gap-3 p-4'>
                                 {/* Product Image - Compact */}
                                 <div className='relative shrink-0'>
-                                    <div className='h-24 w-24 overflow-hidden rounded-lg border-3 border-cyan-400 bg-slate-50 shadow-md'>
+                                    <div className='h-24 w-24 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 shadow-md'>
                                         <img
                                             src={product.image?.startsWith('/') ? product.image : (product.image || '/placeholder-image.jpg')}
                                             alt={product.title}
@@ -1616,14 +1616,14 @@ function ProductsTab({
                                 {/* Product Details - Compact */}
                                 <div className='min-w-0 flex-1'>
                                     <div className='mb-1 flex items-baseline gap-2'>
-                                        <h3 className='truncate text-sm font-bold text-slate-900'>{product.title}</h3>
+                                        <h3 className='truncate text-sm font-bold text-neutral-900'>{product.title}</h3>
                                         {product.available === false && (
                                             <span className='shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold whitespace-nowrap text-amber-700'>
                                                 ⚠️ Unavailable
                                             </span>
                                         )}
                                     </div>
-                                    <p className='mb-2 line-clamp-1 text-xs text-slate-600'>{product.description}</p>
+                                    <p className='mb-2 line-clamp-1 text-xs text-neutral-600'>{product.description}</p>
 
                                     {/* Category & Specs */}
                                     <div className='mb-2 flex flex-wrap items-center gap-2'>
@@ -1635,7 +1635,7 @@ function ProductsTab({
                                                 );
                                                 if (!subCat) return null;
                                                 return (
-                                                    <span className='rounded-full bg-teal-100 px-2 py-0.5 text-xs font-semibold text-teal-700'>
+                                                    <span className='rounded-full bg-[#E8610A]/10 px-2 py-0.5 text-xs font-semibold text-[#E8610A]'>
                                                         {subCat.icon} {subCat.name}
                                                     </span>
                                                 );
@@ -1643,7 +1643,7 @@ function ProductsTab({
                                         {product.specs.slice(0, 2).map((spec, idx) => (
                                             <span
                                                 key={idx}
-                                                className='rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-700'>
+                                                className='rounded bg-neutral-100 px-2 py-0.5 text-xs text-neutral-700'>
                                                 {spec}
                                             </span>
                                         ))}
@@ -1673,19 +1673,19 @@ function ProductsTab({
                                 <div className='flex shrink-0 gap-1.5'>
                                     <button
                                         onClick={() => { onToggleFeatured(product.id); setPendingChanges(prev => new Set(prev).add(product.id)); }}
-                                        className={`flex h-9 w-9 transform items-center justify-center rounded-lg text-sm shadow-sm transition-all hover:scale-110 ${
+                                        className={`flex h-9 w-9 transform items-center justify-center rounded-xl text-sm shadow-md transition-all hover:scale-110 ${
                                             product.featured
                                                 ? 'bg-amber-400 text-white hover:bg-amber-500'
-                                                : 'bg-slate-100 text-slate-400 hover:bg-slate-200'
+                                                : 'bg-neutral-100 text-neutral-400 hover:bg-neutral-200'
                                         }`}
                                         title={product.featured ? 'Remove from featured' : 'Add to featured'}>
                                         ⭐
                                     </button>
                                     <button
                                         onClick={() => { onToggleAvailability(product.id); setPendingChanges(prev => new Set(prev).add(product.id)); }}
-                                        className={`flex h-9 w-9 transform items-center justify-center rounded-lg shadow-sm transition-all hover:scale-110 ${
+                                        className={`flex h-9 w-9 transform items-center justify-center rounded-xl shadow-md transition-all hover:scale-110 ${
                                             product.available !== false
-                                                ? 'bg-teal-100 text-teal-600 hover:bg-teal-200'
+                                                ? 'bg-[#E8610A]/10 text-[#E8610A] hover:bg-[#E8610A]/10'
                                                 : 'bg-amber-100 text-amber-600 hover:bg-amber-200'
                                         }`}
                                         title={product.available !== false ? 'Mark unavailable' : 'Mark available'}>
@@ -1693,13 +1693,13 @@ function ProductsTab({
                                     </button>
                                     <button
                                         onClick={() => handleDownloadPdf(product)}
-                                        className='flex h-9 w-9 transform items-center justify-center rounded-lg bg-green-100 text-green-600 shadow-sm transition-all hover:scale-110 hover:bg-green-200'
+                                        className='flex h-9 w-9 transform items-center justify-center rounded-xl bg-green-100 text-green-600 shadow-md transition-all hover:scale-110 hover:bg-green-200'
                                         title='Download datasheet'>
                                         <Download className='h-4 w-4' />
                                     </button>
                                     <button
                                         onClick={() => setEditingProduct(product)}
-                                        className='flex h-9 w-9 transform items-center justify-center rounded-lg bg-blue-100 text-blue-600 shadow-sm transition-all hover:scale-110 hover:bg-blue-200'
+                                        className='flex h-9 w-9 transform items-center justify-center rounded-xl bg-blue-100 text-blue-600 shadow-md transition-all hover:scale-110 hover:bg-blue-200'
                                         title='Edit product'>
                                         <Edit className='h-4 w-4' />
                                     </button>
@@ -1707,7 +1707,7 @@ function ProductsTab({
                                         onClick={() => {
                                             if (confirm('Delete this product?')) onDelete(product.id);
                                         }}
-                                        className='flex h-9 w-9 transform items-center justify-center rounded-lg bg-red-100 text-red-600 shadow-sm transition-all hover:scale-110 hover:bg-red-200'
+                                        className='flex h-9 w-9 transform items-center justify-center rounded-xl bg-red-100 text-red-600 shadow-md transition-all hover:scale-110 hover:bg-red-200'
                                         title='Delete product'>
                                         <Trash2 className='h-4 w-4' />
                                     </button>
@@ -1833,9 +1833,9 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
 
     if (editingBranch) {
         return (
-            <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm'>
+            <div className='rounded-3xl border border-neutral-200 bg-white p-6 shadow-md'>
                 <div className='mb-6 flex items-center justify-between'>
-                    <h3 className='text-xl font-bold text-slate-900'>
+                    <h3 className='text-xl font-bold text-neutral-900'>
                         {isAddingBranch ? 'Add Branch' : 'Edit Branch'}
                     </h3>
                     <button
@@ -1843,103 +1843,103 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                             setEditingBranch(null);
                             setIsAddingBranch(false);
                         }}
-                        className='text-slate-600 hover:text-slate-900'>
+                        className='text-neutral-600 hover:text-neutral-900'>
                         <X className='h-5 w-5' />
                     </button>
                 </div>
                 <div className='space-y-4'>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>Branch Name *</label>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>Branch Name *</label>
                         <input
                             type='text'
                             value={editingBranch.name}
                             onChange={(e) => setEditingBranch({ ...editingBranch, name: e.target.value })}
                             placeholder='Branch Name'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                             required
                         />
                     </div>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>Address Line 1 *</label>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>Address Line 1 *</label>
                         <input
                             type='text'
                             value={editingBranch.addressLine1}
                             onChange={(e) => setEditingBranch({ ...editingBranch, addressLine1: e.target.value })}
                             placeholder='Address Line 1'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                             required
                         />
                     </div>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>Address Line 2 *</label>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>Address Line 2 *</label>
                         <input
                             type='text'
                             value={editingBranch.addressLine2}
                             onChange={(e) => setEditingBranch({ ...editingBranch, addressLine2: e.target.value })}
                             placeholder='Address Line 2'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                             required
                         />
                     </div>
                     <div className='grid grid-cols-3 gap-4'>
                         <div>
-                            <label className='mb-2 block text-sm font-semibold text-slate-700'>City *</label>
+                            <label className='mb-2 block text-sm font-semibold text-neutral-700'>City *</label>
                             <input
                                 type='text'
                                 value={editingBranch.city}
                                 onChange={(e) => setEditingBranch({ ...editingBranch, city: e.target.value })}
                                 placeholder='City'
-                                className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                                className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                                 required
                             />
                         </div>
                         <div>
-                            <label className='mb-2 block text-sm font-semibold text-slate-700'>State *</label>
+                            <label className='mb-2 block text-sm font-semibold text-neutral-700'>State *</label>
                             <input
                                 type='text'
                                 value={editingBranch.state}
                                 onChange={(e) => setEditingBranch({ ...editingBranch, state: e.target.value })}
                                 placeholder='State'
-                                className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                                className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                                 required
                             />
                         </div>
                         <div>
-                            <label className='mb-2 block text-sm font-semibold text-slate-700'>Pincode *</label>
+                            <label className='mb-2 block text-sm font-semibold text-neutral-700'>Pincode *</label>
                             <input
                                 type='text'
                                 value={editingBranch.pincode}
                                 onChange={(e) => setEditingBranch({ ...editingBranch, pincode: e.target.value })}
                                 placeholder='Pincode'
-                                className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                                className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                                 required
                             />
                         </div>
                     </div>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>Phone *</label>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>Phone *</label>
                         <input
                             type='tel'
                             value={editingBranch.phone}
                             onChange={(e) => setEditingBranch({ ...editingBranch, phone: e.target.value })}
                             placeholder='Phone'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                             required
                         />
                     </div>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>
                             Google Maps Embed URL *
                         </label>
                         <textarea
                             value={editingBranch.mapUrl}
                             onChange={(e) => setEditingBranch({ ...editingBranch, mapUrl: e.target.value })}
                             placeholder='Paste the entire iframe code OR just the URL...'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-2 font-mono text-xs text-slate-900'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-2 font-mono text-xs text-neutral-900'
                             rows={3}
                             required
                         />
-                        <div className='mt-2 rounded-lg border border-blue-200 bg-blue-50 p-3'>
+                        <div className='mt-2 rounded-xl border border-blue-200 bg-blue-50 p-3'>
                             <p className='mb-2 text-xs font-semibold text-blue-900'>📍 How to get the map:</p>
                             <ol className='ml-4 list-decimal space-y-1 text-xs text-blue-800'>
                                 <li>
@@ -1966,7 +1966,7 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                     </div>
                     <button
                         onClick={handleSaveBranch}
-                        className='w-full rounded-lg bg-teal-600 py-3 font-medium text-white hover:bg-teal-700'>
+                        className='w-full rounded-xl bg-[#E8610A] py-3 font-medium text-white hover:bg-[#c44d08]'>
                         Save Branch
                     </button>
                 </div>
@@ -1977,11 +1977,11 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
     return (
         <div className='space-y-6'>
             {/* Contact Information */}
-            <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm'>
-                <h2 className='mb-6 text-2xl font-bold text-slate-900'>Contact Information</h2>
+            <div className='rounded-3xl border border-neutral-200 bg-white p-6 shadow-md'>
+                <h2 className='mb-6 text-2xl font-bold text-neutral-900'>Contact Information</h2>
                 <div className='space-y-6'>
                     <div>
-                        <h3 className='mb-3 text-lg font-semibold text-slate-900'>Sales Contact</h3>
+                        <h3 className='mb-3 text-lg font-semibold text-neutral-900'>Sales Contact</h3>
                         <div className='space-y-2'>
                             <input
                                 type='email'
@@ -1993,7 +1993,7 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                     })
                                 }
                                 placeholder='Email'
-                                className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                                className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                             />
                             <input
                                 type='tel'
@@ -2005,13 +2005,13 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                     })
                                 }
                                 placeholder='Phone'
-                                className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                                className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                             />
                         </div>
                     </div>
 
                     <div>
-                        <h3 className='mb-3 text-lg font-semibold text-slate-900'>Business Contact</h3>
+                        <h3 className='mb-3 text-lg font-semibold text-neutral-900'>Business Contact</h3>
                         <input
                             type='email'
                             value={contactInfo.business.email}
@@ -2022,12 +2022,12 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                 })
                             }
                             placeholder='Email'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                         />
                     </div>
 
                     <div>
-                        <h3 className='mb-3 text-lg font-semibold text-slate-900'>Support Contact</h3>
+                        <h3 className='mb-3 text-lg font-semibold text-neutral-900'>Support Contact</h3>
                         <input
                             type='tel'
                             value={contactInfo.support.phone}
@@ -2038,18 +2038,18 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                 })
                             }
                             placeholder='Phone'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                         />
                     </div>
                 </div>
             </div>
 
             {/* Social Media Links */}
-            <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm'>
-                <h2 className='mb-6 text-2xl font-bold text-slate-900'>Social Media Links</h2>
+            <div className='rounded-3xl border border-neutral-200 bg-white p-6 shadow-md'>
+                <h2 className='mb-6 text-2xl font-bold text-neutral-900'>Social Media Links</h2>
                 <div className='space-y-4'>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>
                             <span className='inline-flex items-center gap-2'>
                                 <svg className='h-5 w-5 text-blue-600' fill='currentColor' viewBox='0 0 24 24'>
                                     <path d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z' />
@@ -2067,11 +2067,11 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                 })
                             }
                             placeholder='https://www.facebook.com/yourpage'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                         />
                     </div>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>
                             <span className='inline-flex items-center gap-2'>
                                 <svg className='h-5 w-5 text-pink-600' fill='currentColor' viewBox='0 0 24 24'>
                                     <path d='M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z' />
@@ -2089,11 +2089,11 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                 })
                             }
                             placeholder='https://www.instagram.com/yourprofile'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                         />
                     </div>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>
                             <span className='inline-flex items-center gap-2'>
                                 <svg className='h-5 w-5 text-blue-700' fill='currentColor' viewBox='0 0 24 24'>
                                     <path d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z' />
@@ -2111,11 +2111,11 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                 })
                             }
                             placeholder='https://www.linkedin.com/company/yourcompany'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                         />
                     </div>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>
                             <span className='inline-flex items-center gap-2'>
                                 <svg className='h-5 w-5 text-sky-500' fill='currentColor' viewBox='0 0 24 24'>
                                     <path d='M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z' />
@@ -2133,11 +2133,11 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                 })
                             }
                             placeholder='https://twitter.com/yourhandle'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                         />
                     </div>
                     <div>
-                        <label className='mb-2 block text-sm font-semibold text-slate-700'>
+                        <label className='mb-2 block text-sm font-semibold text-neutral-700'>
                             <span className='inline-flex items-center gap-2'>
                                 <svg className='h-5 w-5 text-orange-600' fill='currentColor' viewBox='0 0 24 24'>
                                     <path d='M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10zm-1-15h2v2h-2V7zm0 4h2v8h-2v-8z' />
@@ -2155,15 +2155,15 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                 })
                             }
                             placeholder='https://www.indiamart.com/yourcompany'
-                            className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                            className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                         />
                     </div>
                 </div>
             </div>
 
             {/* Main Office Address */}
-            <div className='bg-white rounded-2xl border border-slate-200 p-6 shadow-sm'>
-                <h2 className='text-2xl font-bold text-slate-900 mb-6'>Main Office Address</h2>
+            <div className='bg-white rounded-3xl border border-neutral-200 p-6 shadow-md'>
+                <h2 className='text-2xl font-bold text-neutral-900 mb-6'>Main Office Address</h2>
                 <div className='space-y-4'>
                     <input 
                         type='text' 
@@ -2173,7 +2173,7 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                             mainAddress: { ...contactInfo.mainAddress, companyName: e.target.value } 
                         })} 
                         placeholder='Company Name' 
-                        className='w-full px-4 py-2 border border-slate-300 text-slate-900 rounded-lg' 
+                        className='w-full px-4 py-2 border border-neutral-300 text-neutral-900 rounded-xl' 
                     />
                     <input 
                         type='text' 
@@ -2183,7 +2183,7 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                             mainAddress: { ...contactInfo.mainAddress, addressLine1: e.target.value } 
                         })} 
                         placeholder='Address Line 1' 
-                        className='w-full px-4 py-2 border border-slate-300 text-slate-900 rounded-lg' 
+                        className='w-full px-4 py-2 border border-neutral-300 text-neutral-900 rounded-xl' 
                     />
                     <input 
                         type='text' 
@@ -2193,7 +2193,7 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                             mainAddress: { ...contactInfo.mainAddress, addressLine2: e.target.value } 
                         })} 
                         placeholder='Address Line 2' 
-                        className='w-full px-4 py-2 border border-slate-300 text-slate-900 rounded-lg' 
+                        className='w-full px-4 py-2 border border-neutral-300 text-neutral-900 rounded-xl' 
                     />
                     <div className='grid grid-cols-3 gap-4'>
                         <input 
@@ -2204,7 +2204,7 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                 mainAddress: { ...(contactInfo.mainAddress || {}), city: e.target.value } 
                             })} 
                             placeholder='City' 
-                            className='w-full px-4 py-2 border border-slate-300 text-slate-900 rounded-lg' 
+                            className='w-full px-4 py-2 border border-neutral-300 text-neutral-900 rounded-xl' 
                         />
                         <input 
                             type='text' 
@@ -2214,7 +2214,7 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                 mainAddress: { ...(contactInfo.mainAddress || {}), state: e.target.value } 
                             })} 
                             placeholder='State' 
-                            className='w-full px-4 py-2 border border-slate-300 text-slate-900 rounded-lg' 
+                            className='w-full px-4 py-2 border border-neutral-300 text-neutral-900 rounded-xl' 
                         />
                         <input 
                             type='text' 
@@ -2224,7 +2224,7 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                 mainAddress: { ...(contactInfo.mainAddress || {}), pincode: e.target.value } 
                             })} 
                             placeholder='Pincode' 
-                            className='w-full px-4 py-2 border border-slate-300 text-slate-900 rounded-lg' 
+                            className='w-full px-4 py-2 border border-neutral-300 text-neutral-900 rounded-xl' 
                         />
                     </div>
                     <input 
@@ -2235,10 +2235,10 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                             mainAddress: { ...(contactInfo.mainAddress || {}), phoneNumber: e.target.value } 
                         })} 
                         placeholder='Phone' 
-                        className='w-full px-4 py-2 border border-slate-300 text-slate-900 rounded-lg' 
+                        className='w-full px-4 py-2 border border-neutral-300 text-neutral-900 rounded-xl' 
                     />
                     <div>
-                        <label className='block text-sm font-semibold text-slate-700 mb-2'>Google Maps Embed</label>
+                        <label className='block text-sm font-semibold text-neutral-700 mb-2'>Google Maps Embed</label>
                         <textarea 
                             value={contactInfo.mainAddress?.mapUrl || ''} 
                             onChange={(e) => {
@@ -2251,10 +2251,10 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
                                 });
                             }} 
                             placeholder='Paste the entire iframe code here...' 
-                            className='w-full px-4 py-2 border border-slate-300 text-slate-900 rounded-lg font-mono text-xs'
+                            className='w-full px-4 py-2 border border-neutral-300 text-neutral-900 rounded-xl font-mono text-xs'
                             rows={3}
                         />
-                        <div className='mt-2 p-3 bg-blue-50 border border-blue-200 rounded-lg'>
+                        <div className='mt-2 p-3 bg-blue-50 border border-blue-200 rounded-xl'>
                             <p className='text-xs text-blue-900 font-semibold mb-2'>📍 Paste the entire iframe HTML code above</p>
                             <p className='text-xs text-blue-800'>The URL will be extracted automatically from the code.</p>
                         </div>
@@ -2263,12 +2263,12 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
             </div>
 
             {/* Branch Offices */}
-            <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm'>
+            <div className='rounded-3xl border border-neutral-200 bg-white p-6 shadow-md'>
                 <div className='mb-6 flex items-center justify-between'>
-                    <h2 className='text-2xl font-bold text-slate-900'>Branch Offices</h2>
+                    <h2 className='text-2xl font-bold text-neutral-900'>Branch Offices</h2>
                     <button
                         onClick={handleAddBranch}
-                        className='flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 font-medium text-white hover:bg-teal-700'>
+                        className='flex items-center gap-2 rounded-xl bg-[#E8610A] px-4 py-2 font-medium text-white hover:bg-[#c44d08]'>
                         <Plus className='h-4 w-4' />
                         Add Branch
                     </button>
@@ -2276,34 +2276,34 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
 
                 {!contactInfo.branches || contactInfo.branches.length === 0 ? (
                     <div className='py-12 text-center'>
-                        <MapPin className='mx-auto mb-4 h-16 w-16 text-slate-300' />
-                        <p className='text-slate-600'>No branch offices added yet</p>
+                        <MapPin className='mx-auto mb-4 h-16 w-16 text-neutral-300' />
+                        <p className='text-neutral-600'>No branch offices added yet</p>
                     </div>
                 ) : (
                     <div className='space-y-4'>
                         {contactInfo.branches.map((branch: any) => (
                             <div
                                 key={branch.id}
-                                className='rounded-lg border border-slate-200 p-4 transition-all hover:border-teal-300'>
+                                className='rounded-xl border border-neutral-200 p-4 transition-all hover:border-[#E8610A]/30'>
                                 <div className='flex items-start justify-between'>
                                     <div className='flex-1'>
-                                        <h3 className='mb-2 font-bold text-slate-900'>{branch.name}</h3>
-                                        <p className='text-sm text-slate-600'>{branch.addressLine1}</p>
-                                        <p className='text-sm text-slate-600'>{branch.addressLine2}</p>
-                                        <p className='text-sm text-slate-600'>
+                                        <h3 className='mb-2 font-bold text-neutral-900'>{branch.name}</h3>
+                                        <p className='text-sm text-neutral-600'>{branch.addressLine1}</p>
+                                        <p className='text-sm text-neutral-600'>{branch.addressLine2}</p>
+                                        <p className='text-sm text-neutral-600'>
                                             {branch.city}, {branch.state} - {branch.pincode}
                                         </p>
-                                        <p className='mt-2 text-sm font-medium text-slate-900'>{branch.phone}</p>
+                                        <p className='mt-2 text-sm font-medium text-neutral-900'>{branch.phone}</p>
                                     </div>
                                     <div className='flex gap-2'>
                                         <button
                                             onClick={() => setEditingBranch(branch)}
-                                            className='rounded-lg bg-blue-100 p-2 text-blue-600 hover:bg-blue-200'>
+                                            className='rounded-xl bg-blue-100 p-2 text-blue-600 hover:bg-blue-200'>
                                             <Edit className='h-4 w-4' />
                                         </button>
                                         <button
                                             onClick={() => handleDeleteBranch(branch.id)}
-                                            className='rounded-lg bg-red-100 p-2 text-red-600 hover:bg-red-200'>
+                                            className='rounded-xl bg-red-100 p-2 text-red-600 hover:bg-red-200'>
                                             <Trash2 className='h-4 w-4' />
                                         </button>
                                     </div>
@@ -2317,7 +2317,7 @@ function ContactTab({ contactInfo, setContactInfo, onSave }: any) {
             <div>
                 <button
                     onClick={onSave}
-                    className='w-full rounded-lg bg-gradient-to-r from-teal-600 to-cyan-600 py-3 font-medium text-white hover:from-teal-700 hover:to-cyan-700'
+                    className='w-full rounded-xl bg-[#E8610A] hover:bg-[#d05608] py-3 font-medium text-white '
                 >
                     <Save className='mr-2 inline h-4 w-4' />
                     Save All Changes
@@ -2355,14 +2355,14 @@ function CertificatesTab({
 
     if (isAddingCertificate) {
         return (
-            <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm'>
+            <div className='rounded-3xl border border-neutral-200 bg-white p-6 shadow-md'>
                 <div className='mb-6 flex items-center justify-between'>
-                    <h3 className='text-xl font-bold text-slate-900'>Add Certificate</h3>
+                    <h3 className='text-xl font-bold text-neutral-900'>Add Certificate</h3>
                     <button
                         onClick={() => {
                             setIsAddingCertificate(false);
                         }}
-                        className='text-slate-600 hover:text-slate-900'>
+                        className='text-neutral-600 hover:text-neutral-900'>
                         <X className='h-5 w-5' />
                     </button>
                 </div>
@@ -2379,11 +2379,11 @@ function CertificatesTab({
                         placeholder='Certificate Name/Title'
                         value={formData.title}
                         onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                        className='w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900'
+                        className='w-full rounded-xl border border-neutral-300 px-4 py-2 text-neutral-900'
                         required
                     />
                     <div className='space-y-3'>
-                        <label className='block text-sm font-medium text-slate-700'>
+                        <label className='block text-sm font-medium text-neutral-700'>
                             Certificate Image (PNG or JPG) *
                         </label>
                         <input
@@ -2404,7 +2404,7 @@ function CertificatesTab({
                                     reader.readAsDataURL(file);
                                 }
                             }}
-                            className='w-full cursor-pointer rounded-lg border border-slate-300 px-4 py-3 text-slate-900 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-teal-600 file:px-4 file:py-2 file:text-sm file:font-bold file:text-white file:transition-colors hover:file:bg-teal-700 focus:border-transparent focus:ring-2 focus:ring-teal-500'
+                            className='w-full cursor-pointer rounded-xl border border-neutral-300 px-4 py-3 text-neutral-900 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#E8610A] file:px-4 file:py-2 file:text-sm file:font-bold file:text-white file:transition-colors hover:file:bg-[#c44d08] focus:border-transparent focus:ring-2 focus:ring-[#E8610A]'
                             required
                         />
                         {formData.previewUrl && (
@@ -2412,7 +2412,7 @@ function CertificatesTab({
                                 <img
                                     src={formData.previewUrl}
                                     alt='Preview'
-                                    className='h-auto max-w-48 rounded-lg border border-slate-200 shadow-sm'
+                                    className='h-auto max-w-48 rounded-xl border border-neutral-200 shadow-md'
                                 />
                                 <button
                                     type='button'
@@ -2426,7 +2426,7 @@ function CertificatesTab({
                     <button
                         type='submit'
                         disabled={!formData.file}
-                        className='w-full rounded-lg bg-gradient-to-r from-teal-600 to-cyan-600 py-3 font-medium text-white hover:from-teal-700 hover:to-cyan-700 disabled:opacity-50 disabled:cursor-not-allowed'>
+                        className='w-full rounded-xl bg-[#E8610A] hover:bg-[#d05608] py-3 font-medium text-white  disabled:opacity-50 disabled:cursor-not-allowed'>
                         Save Certificate
                     </button>
                 </form>
@@ -2437,10 +2437,10 @@ function CertificatesTab({
     return (
         <div className='space-y-6'>
             <div className='flex items-center justify-between'>
-                <h2 className='text-2xl font-bold text-slate-900'>Certificates</h2>
+                <h2 className='text-2xl font-bold text-neutral-900'>Certificates</h2>
                 <button
                     onClick={() => setIsAddingCertificate(true)}
-                    className='flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 font-medium text-white hover:bg-teal-700'>
+                    className='flex items-center gap-2 rounded-xl bg-[#E8610A] px-4 py-2 font-medium text-white hover:bg-[#c44d08]'>
                     <Plus className='h-4 w-4' />
                     Add Certificate
                 </button>
@@ -2460,9 +2460,9 @@ function CertificatesTab({
                 {certificates.map((cert: Certificate) => (
                     <div
                         key={cert.id}
-                        className='rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:shadow-md'>
-                        <img src={cert.src} alt={cert.alt} className='mb-3 h-32 w-full rounded-lg object-cover' />
-                        <h3 className='text-sm font-bold text-slate-900'>{cert.title}</h3>
+                        className='rounded-xl border border-neutral-200 bg-white p-4 shadow-md transition-all hover:shadow-md'>
+                        <img src={cert.src} alt={cert.alt} className='mb-3 h-32 w-full rounded-xl object-cover' />
+                        <h3 className='text-sm font-bold text-neutral-900'>{cert.title}</h3>
                         <div className='mt-3'>
                             <button
                                 onClick={() => onDelete(cert.id)}
@@ -2522,9 +2522,9 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
             case 'completed':
                 return 'bg-green-100 text-green-700';
             case 'rejected':
-                return 'bg-slate-100 text-slate-700';
+                return 'bg-neutral-100 text-neutral-700';
             default:
-                return 'bg-slate-100 text-slate-700';
+                return 'bg-neutral-100 text-neutral-700';
         }
     };
 
@@ -2532,10 +2532,10 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
         <div className='space-y-6'>
             <div className='flex items-center justify-between'>
                 <div>
-                    <h2 className='text-2xl font-bold text-slate-900'>Inbox</h2>
-                    <p className='text-sm text-slate-600'>Manage customer inquiries</p>
+                    <h2 className='text-2xl font-bold text-neutral-900'>Inbox</h2>
+                    <p className='text-sm text-neutral-600'>Manage customer inquiries</p>
                     {selectedIds.size > 0 && (
-                        <p className='mt-1 text-xs font-medium text-teal-600'>
+                        <p className='mt-1 text-xs font-medium text-[#E8610A]'>
                             {selectedIds.size} selected
                         </p>
                     )}
@@ -2545,7 +2545,7 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                     {selectedIds.size > 0 && (
                         <button
                             onClick={handleBulkDelete}
-                            className='flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-red-700'>
+                            className='flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-md transition-all hover:bg-red-700'>
                             <Trash2 className='h-4 w-4' />
                             Delete Selected ({selectedIds.size})
                         </button>
@@ -2554,7 +2554,7 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                     {/* View Toggle */}
                     <button
                         onClick={() => setViewMode(viewMode === 'compact' ? 'large' : 'compact')}
-                        className='flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-600 shadow-sm transition-all hover:bg-slate-200'
+                        className='flex h-10 w-10 items-center justify-center rounded-xl bg-neutral-100 text-neutral-600 shadow-md transition-all hover:bg-neutral-200'
                         title={`Switch to ${viewMode === 'compact' ? 'large' : 'compact'} view`}>
                         {viewMode === 'compact' ? <Eye className='h-5 w-5' /> : <EyeOff className='h-5 w-5' />}
                     </button>
@@ -2567,8 +2567,8 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                                 onClick={() => setStatusFilter(status as any)}
                                 className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
                                     statusFilter === status
-                                        ? 'bg-teal-600 text-white'
-                                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                                        ? 'bg-[#E8610A] text-white'
+                                        : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
                                 }`}>
                                 {status.charAt(0).toUpperCase() + status.slice(1).replace('-', ' ')}
                                 {status === 'all' && ` (${inquiries.length})`}
@@ -2581,10 +2581,10 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
             </div>
 
             {filteredInquiries.length === 0 ? (
-                <div className='rounded-xl border border-slate-200 bg-white p-12 text-center'>
-                    <Mail className='mx-auto mb-4 h-16 w-16 text-slate-300' />
-                    <h3 className='mb-2 text-xl font-bold text-slate-900'>No inquiries found</h3>
-                    <p className='text-slate-600'>
+                <div className='rounded-xl border border-neutral-200 bg-white p-12 text-center'>
+                    <Mail className='mx-auto mb-4 h-16 w-16 text-neutral-300' />
+                    <h3 className='mb-2 text-xl font-bold text-neutral-900'>No inquiries found</h3>
+                    <p className='text-neutral-600'>
                         {statusFilter === 'all' ? 'No customer inquiries yet' : `No ${statusFilter} inquiries`}
                     </p>
                 </div>
@@ -2593,14 +2593,14 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                 <div className='space-y-2'>
                     {/* Select All Checkbox */}
                     {filteredInquiries.length > 0 && (
-                        <div className='flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3'>
+                        <div className='flex items-center gap-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3'>
                             <input
                                 type='checkbox'
                                 checked={selectedIds.size === filteredInquiries.length && filteredInquiries.length > 0}
                                 onChange={toggleSelectAll}
-                                className='h-4 w-4 cursor-pointer accent-teal-600'
+                                className='h-4 w-4 cursor-pointer accent-[#E8610A]'
                             />
-                            <span className='text-sm font-medium text-slate-700'>
+                            <span className='text-sm font-medium text-neutral-700'>
                                 Select All ({filteredInquiries.length})
                             </span>
                         </div>
@@ -2608,10 +2608,10 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                     {filteredInquiries.map((inquiry: Inquiry) => (
                         <div
                             key={inquiry.id}
-                            className={`overflow-hidden rounded-lg border transition-all ${
+                            className={`overflow-hidden rounded-xl border transition-all ${
                                 selectedIds.has(inquiry.id)
-                                    ? 'border-teal-500 bg-teal-50 shadow-md'
-                                    : 'border-slate-200 bg-white hover:border-teal-300 hover:shadow-md'
+                                    ? 'border-[#E8610A] bg-[#E8610A]/5 shadow-md'
+                                    : 'border-neutral-200 bg-white hover:border-[#E8610A]/30 hover:shadow-md'
                             }`}>
                             <div className='flex items-center gap-3 p-4'>
                                 {/* Selection Checkbox */}
@@ -2619,12 +2619,12 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                                     type='checkbox'
                                     checked={selectedIds.has(inquiry.id)}
                                     onChange={() => toggleSelection(inquiry.id)}
-                                    className='h-4 w-4 cursor-pointer accent-teal-600'
+                                    className='h-4 w-4 cursor-pointer accent-[#E8610A]'
                                     onClick={(e) => e.stopPropagation()}
                                 />
                                 <div className='min-w-0 flex-1'>
                                     <div className='mb-1 flex items-center gap-2'>
-                                        <h3 className='truncate text-sm font-bold text-slate-900'>
+                                        <h3 className='truncate text-sm font-bold text-neutral-900'>
                                             {inquiry.customerName}
                                         </h3>
                                         <span
@@ -2634,22 +2634,22 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                                                 : inquiry.status.charAt(0).toUpperCase() + inquiry.status.slice(1)}
                                         </span>
                                     </div>
-                                    <div className='mb-1 flex flex-wrap items-center gap-2 text-xs text-slate-600'>
+                                    <div className='mb-1 flex flex-wrap items-center gap-2 text-xs text-neutral-600'>
                                         <span className='flex items-center gap-1 truncate'>
                                             <Mail className='h-3 w-3 shrink-0' />
                                             {inquiry.customerEmail}
                                         </span>
                                         {inquiry.customerPhone && (
-                                            <span className='rounded bg-slate-100 px-2 py-0.5 text-slate-700'>
+                                            <span className='rounded bg-neutral-100 px-2 py-0.5 text-neutral-700'>
                                                 📞 {inquiry.customerPhone}
                                             </span>
                                         )}
                                     </div>
                                     {inquiry.companyName && (
-                                        <p className='text-xs text-slate-500'>🏢 {inquiry.companyName}</p>
+                                        <p className='text-xs text-neutral-500'>🏢 {inquiry.companyName}</p>
                                     )}
                                     {inquiry.products && inquiry.products.length > 0 && (
-                                        <div className='mt-1 flex items-center gap-1 text-xs text-teal-700'>
+                                        <div className='mt-1 flex items-center gap-1 text-xs text-[#E8610A]'>
                                             <span className='font-semibold'>
                                                 📦 {inquiry.products.length} Product
                                                 {inquiry.products.length > 1 ? 's' : ''}
@@ -2662,14 +2662,14 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                                 <div className='ml-3 flex shrink-0 gap-1.5'>
                                     <button
                                         onClick={() => setSelectedInquiry(inquiry)}
-                                        className='flex h-9 w-9 transform items-center justify-center rounded-lg bg-blue-100 text-blue-600 shadow-sm transition-all hover:scale-110 hover:bg-blue-200'
+                                        className='flex h-9 w-9 transform items-center justify-center rounded-xl bg-blue-100 text-blue-600 shadow-md transition-all hover:scale-110 hover:bg-blue-200'
                                         title='View details'>
                                         <Eye className='h-4 w-4' />
                                     </button>
                                     {inquiry.status !== 'in-progress' && (
                                         <button
                                             onClick={() => onStatusChange(inquiry.id, 'in-progress')}
-                                            className='flex h-9 w-9 transform items-center justify-center rounded-lg bg-cyan-100 text-cyan-600 shadow-sm transition-all hover:scale-110 hover:bg-cyan-200'
+                                            className='flex h-9 w-9 transform items-center justify-center rounded-xl bg-amber-50 text-amber-600 shadow-md transition-all hover:scale-110 hover:bg-amber-100'
                                             title='Mark in progress'>
                                             ⏳
                                         </button>
@@ -2677,7 +2677,7 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                                     {inquiry.status !== 'completed' && (
                                         <button
                                             onClick={() => onStatusChange(inquiry.id, 'completed')}
-                                            className='flex h-9 w-9 transform items-center justify-center rounded-lg bg-green-100 text-green-600 shadow-sm transition-all hover:scale-110 hover:bg-green-200'
+                                            className='flex h-9 w-9 transform items-center justify-center rounded-xl bg-green-100 text-green-600 shadow-md transition-all hover:scale-110 hover:bg-green-200'
                                             title='Mark completed'>
                                             ✓
                                         </button>
@@ -2685,7 +2685,7 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                                     {inquiry.status !== 'rejected' && (
                                         <button
                                             onClick={() => onStatusChange(inquiry.id, 'rejected')}
-                                            className='flex h-9 w-9 transform items-center justify-center rounded-lg bg-red-100 text-red-600 shadow-sm transition-all hover:scale-110 hover:bg-red-200'
+                                            className='flex h-9 w-9 transform items-center justify-center rounded-xl bg-red-100 text-red-600 shadow-md transition-all hover:scale-110 hover:bg-red-200'
                                             title='Reject'>
                                             ✕
                                         </button>
@@ -2694,7 +2694,7 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                                         onClick={() => {
                                             if (confirm('Delete this inquiry?')) onDelete(inquiry.id);
                                         }}
-                                        className='flex h-9 w-9 transform items-center justify-center rounded-lg bg-red-100 text-red-600 shadow-sm transition-all hover:scale-110 hover:bg-red-200'
+                                        className='flex h-9 w-9 transform items-center justify-center rounded-xl bg-red-100 text-red-600 shadow-md transition-all hover:scale-110 hover:bg-red-200'
                                         title='Delete inquiry'>
                                         <Trash2 className='h-4 w-4' />
                                     </button>
@@ -2708,14 +2708,14 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                 <div className='space-y-4'>
                     {/* Select All Checkbox */}
                     {filteredInquiries.length > 0 && (
-                        <div className='flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4'>
+                        <div className='flex items-center gap-3 rounded-xl border border-neutral-200 bg-neutral-50 p-4'>
                             <input
                                 type='checkbox'
                                 checked={selectedIds.size === filteredInquiries.length && filteredInquiries.length > 0}
                                 onChange={toggleSelectAll}
-                                className='h-5 w-5 cursor-pointer accent-teal-600'
+                                className='h-5 w-5 cursor-pointer accent-[#E8610A]'
                             />
-                            <span className='text-sm font-semibold text-slate-700'>
+                            <span className='text-sm font-semibold text-neutral-700'>
                                 Select All ({filteredInquiries.length})
                             </span>
                         </div>
@@ -2723,10 +2723,10 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                     {filteredInquiries.map((inquiry: Inquiry) => (
                         <div
                             key={inquiry.id}
-                            className={`overflow-hidden rounded-2xl border-2 transition-all ${
+                            className={`overflow-hidden rounded-3xl border-2 transition-all ${
                                 selectedIds.has(inquiry.id)
-                                    ? 'border-teal-500 bg-teal-50 shadow-lg'
-                                    : 'border-slate-200 bg-white hover:border-teal-400 hover:shadow-lg'
+                                    ? 'border-[#E8610A] bg-[#E8610A]/5 shadow-lg'
+                                    : 'border-neutral-200 bg-white hover:border-[#E8610A] hover:shadow-lg'
                             }`}>
                             <div className='p-6'>
                                 {/* Selection Checkbox */}
@@ -2735,17 +2735,17 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                                         type='checkbox'
                                         checked={selectedIds.has(inquiry.id)}
                                         onChange={() => toggleSelection(inquiry.id)}
-                                        className='h-5 w-5 cursor-pointer accent-teal-600'
+                                        className='h-5 w-5 cursor-pointer accent-[#E8610A]'
                                         onClick={(e) => e.stopPropagation()}
                                     />
-                                    <span className='text-sm font-medium text-slate-600'>Select inquiry</span>
+                                    <span className='text-sm font-medium text-neutral-600'>Select inquiry</span>
                                 </div>
                                 <div className='mb-4 flex items-start justify-between'>
                                     <div className='flex-1'>
-                                        <h3 className='mb-1 text-lg font-bold text-slate-900'>
+                                        <h3 className='mb-1 text-lg font-bold text-neutral-900'>
                                             {inquiry.customerName}
                                         </h3>
-                                        <div className='flex flex-wrap items-center gap-3 text-sm text-slate-600'>
+                                        <div className='flex flex-wrap items-center gap-3 text-sm text-neutral-600'>
                                             <span className='flex items-center gap-1'>
                                                 <Mail className='h-4 w-4' />
                                                 {inquiry.customerEmail}
@@ -2771,21 +2771,21 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                                 </div>
 
                                 {inquiry.createdAt && (
-                                    <p className='mb-3 text-xs text-slate-500'>
+                                    <p className='mb-3 text-xs text-neutral-500'>
                                         📅 {new Date(inquiry.createdAt).toLocaleString()}
                                     </p>
                                 )}
 
                                 {inquiry.products && inquiry.products.length > 0 && (
                                     <div className='mb-3'>
-                                        <p className='mb-2 text-sm font-semibold text-slate-700'>
+                                        <p className='mb-2 text-sm font-semibold text-neutral-700'>
                                             📦 Products Interested In:
                                         </p>
                                         <div className='flex flex-wrap gap-2'>
                                             {inquiry.products.map((product) => (
                                                 <span
                                                     key={product.id}
-                                                    className='rounded-full bg-teal-100 px-3 py-1 text-xs font-medium text-teal-700'>
+                                                    className='rounded-full bg-[#E8610A]/10 px-3 py-1 text-xs font-medium text-[#E8610A]'>
                                                     {product.title}
                                                 </span>
                                             ))}
@@ -2794,46 +2794,46 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                                 )}
 
                                 <div className='mb-4'>
-                                    <p className='mb-2 text-sm font-semibold text-slate-700'>Requirements:</p>
-                                    <p className='rounded-lg bg-slate-50 p-3 text-sm whitespace-pre-wrap text-slate-700'>
+                                    <p className='mb-2 text-sm font-semibold text-neutral-700'>Requirements:</p>
+                                    <p className='rounded-xl bg-neutral-50 p-3 text-sm whitespace-pre-wrap text-neutral-700'>
                                         {inquiry.requirements}
                                     </p>
                                 </div>
 
                                 {inquiry.notes && (
                                     <div className='mb-4'>
-                                        <p className='mb-2 text-sm font-semibold text-slate-700'>Admin Notes:</p>
-                                        <p className='rounded-lg bg-slate-50 p-3 text-sm text-slate-700'>
+                                        <p className='mb-2 text-sm font-semibold text-neutral-700'>Admin Notes:</p>
+                                        <p className='rounded-xl bg-neutral-50 p-3 text-sm text-neutral-700'>
                                             {inquiry.notes}
                                         </p>
                                     </div>
                                 )}
 
                                 {/* Actions - Large View */}
-                                <div className='flex items-center gap-2 border-t border-slate-200 pt-3'>
+                                <div className='flex items-center gap-2 border-t border-neutral-200 pt-3'>
                                     <button
                                         onClick={() => setSelectedInquiry(inquiry)}
-                                        className='flex items-center gap-2 rounded-lg bg-blue-100 px-4 py-2 text-sm font-medium text-blue-600 transition-all hover:bg-blue-200'>
+                                        className='flex items-center gap-2 rounded-xl bg-blue-100 px-4 py-2 text-sm font-medium text-blue-600 transition-all hover:bg-blue-200'>
                                         <Eye className='h-4 w-4' /> View Details
                                     </button>
                                     {inquiry.status !== 'in-progress' && (
                                         <button
                                             onClick={() => onStatusChange(inquiry.id, 'in-progress')}
-                                            className='rounded-lg bg-cyan-100 px-4 py-2 text-sm font-medium text-cyan-600 transition-all hover:bg-cyan-200'>
+                                            className='rounded-xl bg-amber-50 px-4 py-2 text-sm font-medium text-amber-600 transition-all hover:bg-amber-100'>
                                             In Progress
                                         </button>
                                     )}
                                     {inquiry.status !== 'completed' && (
                                         <button
                                             onClick={() => onStatusChange(inquiry.id, 'completed')}
-                                            className='rounded-lg bg-green-100 px-4 py-2 text-sm font-medium text-green-600 transition-all hover:bg-green-200'>
+                                            className='rounded-xl bg-green-100 px-4 py-2 text-sm font-medium text-green-600 transition-all hover:bg-green-200'>
                                             Complete
                                         </button>
                                     )}
                                     {inquiry.status !== 'rejected' && (
                                         <button
                                             onClick={() => onStatusChange(inquiry.id, 'rejected')}
-                                            className='rounded-lg bg-red-100 px-4 py-2 text-sm font-medium text-red-600 transition-all hover:bg-red-200'>
+                                            className='rounded-xl bg-red-100 px-4 py-2 text-sm font-medium text-red-600 transition-all hover:bg-red-200'>
                                             Reject
                                         </button>
                                     )}
@@ -2841,7 +2841,7 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                                         onClick={() => {
                                             if (confirm('Delete this inquiry?')) onDelete(inquiry.id);
                                         }}
-                                        className='ml-auto flex items-center gap-2 rounded-lg bg-red-100 px-4 py-2 text-sm font-medium text-red-600 transition-all hover:bg-red-200'>
+                                        className='ml-auto flex items-center gap-2 rounded-xl bg-red-100 px-4 py-2 text-sm font-medium text-red-600 transition-all hover:bg-red-200'>
                                         <Trash2 className='h-4 w-4' /> Delete
                                     </button>
                                 </div>
@@ -2854,52 +2854,52 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
             {/* Detail Modal */}
             {selectedInquiry && (
                 <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4'>
-                    <div className='max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6'>
+                    <div className='max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6'>
                         <div className='mb-6 flex items-center justify-between'>
-                            <h3 className='text-2xl font-bold text-slate-900'>Inquiry Details</h3>
+                            <h3 className='text-2xl font-bold text-neutral-900'>Inquiry Details</h3>
                             <button
                                 onClick={() => setSelectedInquiry(null)}
-                                className='rounded-lg p-2 transition-colors hover:bg-slate-100'>
+                                className='rounded-xl p-2 transition-colors hover:bg-neutral-100'>
                                 <X className='h-6 w-6' />
                             </button>
                         </div>
 
                         <div className='space-y-4'>
                             <div>
-                                <label className='text-sm font-semibold text-slate-700'>Customer Name</label>
-                                <p className='text-slate-900'>{selectedInquiry.customerName}</p>
+                                <label className='text-sm font-semibold text-neutral-700'>Customer Name</label>
+                                <p className='text-neutral-900'>{selectedInquiry.customerName}</p>
                             </div>
 
                             <div>
-                                <label className='text-sm font-semibold text-slate-700'>Email</label>
-                                <p className='text-slate-900'>{selectedInquiry.customerEmail}</p>
+                                <label className='text-sm font-semibold text-neutral-700'>Email</label>
+                                <p className='text-neutral-900'>{selectedInquiry.customerEmail}</p>
                             </div>
 
                             {selectedInquiry.customerPhone && (
                                 <div>
-                                    <label className='text-sm font-semibold text-slate-700'>Phone</label>
-                                    <p className='text-slate-900'>{selectedInquiry.customerPhone}</p>
+                                    <label className='text-sm font-semibold text-neutral-700'>Phone</label>
+                                    <p className='text-neutral-900'>{selectedInquiry.customerPhone}</p>
                                 </div>
                             )}
 
                             {selectedInquiry.companyName && (
                                 <div>
-                                    <label className='text-sm font-semibold text-slate-700'>Company</label>
-                                    <p className='text-slate-900'>{selectedInquiry.companyName}</p>
+                                    <label className='text-sm font-semibold text-neutral-700'>Company</label>
+                                    <p className='text-neutral-900'>{selectedInquiry.companyName}</p>
                                 </div>
                             )}
 
                             {selectedInquiry.createdAt && (
                                 <div>
-                                    <label className='text-sm font-semibold text-slate-700'>Inquiry Date</label>
-                                    <p className='text-slate-900'>
+                                    <label className='text-sm font-semibold text-neutral-700'>Inquiry Date</label>
+                                    <p className='text-neutral-900'>
                                         {new Date(selectedInquiry.createdAt).toLocaleString()}
                                     </p>
                                 </div>
                             )}
 
                             <div>
-                                <label className='text-sm font-semibold text-slate-700'>Status</label>
+                                <label className='text-sm font-semibold text-neutral-700'>Status</label>
                                 <p
                                     className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${getStatusColor(selectedInquiry.status)}`}>
                                     {selectedInquiry.status.replace('-', ' ').toUpperCase()}
@@ -2908,10 +2908,10 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
 
                             {selectedInquiry.products && selectedInquiry.products.length > 0 && (
                                 <div>
-                                    <label className='text-sm font-semibold text-slate-700'>
+                                    <label className='text-sm font-semibold text-neutral-700'>
                                         Products Interested In
                                     </label>
-                                    <ul className='list-inside list-disc text-slate-900'>
+                                    <ul className='list-inside list-disc text-neutral-900'>
                                         {selectedInquiry.products.map((product) => (
                                             <li key={product.id}>{product.title}</li>
                                         ))}
@@ -2920,21 +2920,21 @@ function InquiriesTab({ inquiries, onStatusChange, onDelete, onBulkDelete }: any
                             )}
 
                             <div>
-                                <label className='text-sm font-semibold text-slate-700'>Requirements</label>
-                                <p className='rounded-lg bg-slate-50 p-4 whitespace-pre-wrap text-slate-900'>
+                                <label className='text-sm font-semibold text-neutral-700'>Requirements</label>
+                                <p className='rounded-xl bg-neutral-50 p-4 whitespace-pre-wrap text-neutral-900'>
                                     {selectedInquiry.requirements}
                                 </p>
                             </div>
 
                             {selectedInquiry.notes && (
                                 <div>
-                                    <label className='text-sm font-semibold text-slate-700'>Admin Notes</label>
-                                    <p className='rounded-lg bg-slate-50 p-4 text-slate-900'>{selectedInquiry.notes}</p>
+                                    <label className='text-sm font-semibold text-neutral-700'>Admin Notes</label>
+                                    <p className='rounded-xl bg-neutral-50 p-4 text-neutral-900'>{selectedInquiry.notes}</p>
                                 </div>
                             )}
 
                             {/* Status Actions */}
-                            <div className='mt-6 flex gap-2 border-t border-slate-100 pt-3'>
+                            <div className='mt-6 flex gap-2 border-t border-neutral-100 pt-3'>
                                 {selectedInquiry.status !== 'in-progress' && (
                                     <button
                                         onClick={() => {
