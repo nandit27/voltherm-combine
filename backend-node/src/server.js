@@ -74,7 +74,7 @@ app.use(cors({
 let sessionStore;
 if (useMongo) {
   const MongoStore = require('connect-mongo');
-  sessionStore = MongoStore.create({
+  sessionStore = new MongoStore({
     mongoUrl: process.env.MONGODB_URI,
     dbName: process.env.MONGODB_DB || 'voltherm',
     collectionName: 'sessions',
