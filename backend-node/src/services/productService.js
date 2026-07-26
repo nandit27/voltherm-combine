@@ -5,35 +5,37 @@ class ProductService {
   constructor({ repository, fileService }) {
     this.repo = repository;
     this.files = fileService;
-    // productId -> stored pdf filename (mirrors the static pdfFileMap in Java)
+    // productId -> stored pdf filename (mirrors the static pdfFileMap in Java).
+    // Lives in memory; on serverless cold starts this resets, which means existing
+    // pdfDownloadUrl links may 404 until the next time that product is updated with
+    // a fresh PDF. Acceptable tradeoff for the storage simplicity — see README.
     this.pdfMap = new Map();
   }
 
-  list() { return this.repo.list(); }
-  featured() { return this.repo.featured(); }
+  async list() { return await this.repo.list(); }
+  async featured() { return await this.repo.featured(); }
 
-  findById(id) {
-    const p = this.repo.findById(id);
+  async findById(id) {
+    const p = await this.repo.findById(id);
     if (!p) throw Errors.notFound(`Product not found: ${id}`);
     return p;
   }
 
-  create(product, imageFile, pdfFile) {
-    // Assign a stable productId up front so image/pdf filenames and the response link line up.
+  async create(product, imageFile, pdfFile) {
     if (!product.productId) {
       product.productId = `prod-${crypto.randomUUID()}`;
-    } else if (this.repo.findById(product.productId)) {
+    } else if (await this.repo.findById(product.productId)) {
       throw Errors.badRequest('productId must be unique');
     }
 
     if (imageFile && imageFile.buffer && imageFile.buffer.length > 0) {
-      product.imageUrl = this.files.storeImage(product.productId, imageFile);
+      product.imageUrl = await this.files.storeImage(product.productId, imageFile);
     } else if (!product.imageUrl) {
       throw Errors.badRequest('Image is required for new product');
     }
 
     if (pdfFile && pdfFile.buffer && pdfFile.buffer.length > 0) {
-      const filename = this.files.storePdf(product.productId, pdfFile);
+      const filename = await this.files.storePdf(product.productId, pdfFile);
       this.pdfMap.set(product.productId, filename);
       product.pdfDownloadUrl = `/api/products/${product.productId}/pdf`;
     } else {
@@ -41,37 +43,39 @@ class ProductService {
       this.pdfMap.delete(product.productId);
     }
 
-    return this.repo.save(product);
+    return await this.repo.save(product);
   }
 
-  update(id, incoming, imageFile, pdfFile) {
-    const existing = this.findById(id);
+  async update(id, incoming, imageFile, pdfFile) {
+    const existing = await this.findById(id);
     this.merge(existing, incoming);
 
     if (imageFile && imageFile.buffer && imageFile.buffer.length > 0) {
-      existing.imageUrl = this.files.storeImage(id, imageFile);
+      existing.imageUrl = await this.files.storeImage(id, imageFile);
     }
     if (pdfFile && pdfFile.buffer && pdfFile.buffer.length > 0) {
-      const filename = this.files.storePdf(id, pdfFile);
+      const filename = await this.files.storePdf(id, pdfFile);
       this.pdfMap.set(id, filename);
       existing.pdfDownloadUrl = `/api/products/${id}/pdf`;
     }
-    return this.repo.save(existing);
+    return await this.repo.save(existing);
   }
 
-  delete(id) {
-    this.findById(id); // 404 if missing
-    this.files.deleteFileSafe(this.files.pdfsDir, this.pdfMap.get(id));
+  async delete(id) {
+    await this.findById(id);
+    const pdfName = this.pdfMap.get(id);
+    // pdfs bucket name when gridfs, pdfsDir when local — handled inside deleteFile.
+    await this.files.deleteFile(this.files.mode === 'gridfs' ? 'pdfs' : this.files.pdfsDir, pdfName);
     this.pdfMap.delete(id);
-    this.repo.deleteById(id);
+    await this.repo.deleteById(id);
   }
 
-  pdfPath(id) {
+  async pdfStream(id) {
     const filename = this.pdfMap.get(id);
     if (!filename) throw Errors.notFound(`PDF mapping not found for product: ${id}`);
-    const full = this.files.loadPdf(filename);
-    if (!full) throw Errors.notFound(`PDF file missing for product: ${id}`);
-    return full;
+    const stream = await this.files.loadPdfStream(filename);
+    if (!stream) throw Errors.notFound(`PDF file missing for product: ${id}`);
+    return stream;
   }
 
   merge(target, src) {

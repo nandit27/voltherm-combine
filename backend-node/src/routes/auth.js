@@ -2,17 +2,13 @@ const express = require('express');
 const { ok } = require('../utils/responses');
 const { requireAuth } = require('../middleware/auth');
 
-function buildAuthRouter({ authService, emailService }) {
+function buildAuthRouter({ authService }) {
   const router = express.Router();
 
   router.post('/login', (req, res, next) => {
     try {
       const { username, password } = req.body || {};
       const result = authService.login({ username, password });
-      // Mirror Java: a single admin at a time. Destroy previous session if it exists.
-      if (req.session.currentAdminSid && req.session.currentAdminSid !== req.sessionID) {
-        // previous admin's session is implicitly replaced; express-session will expire it
-      }
       req.session.adminUsername = result.username;
       req.session.currentAdminSid = req.sessionID;
       res.json(ok({ username: result.username, message: 'Login successful' }));

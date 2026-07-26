@@ -5,28 +5,28 @@ const { requireAuth } = require('../middleware/auth');
 function buildInquiryRouter({ service }) {
   const router = express.Router();
 
-  router.post('/', (req, res, next) => {
+  router.post('/', async (req, res, next) => {
     try {
-      const created = service.create(req.body || {});
+      const created = await service.create(req.body || {});
       res.status(201).json(ok(created));
     } catch (e) { next(e); }
   });
 
-  router.get('/', requireAuth, (req, res, next) => {
-    try { res.json(ok(service.list())); } catch (e) { next(e); }
+  router.get('/', requireAuth, async (req, res, next) => {
+    try { res.json(ok(await service.list())); } catch (e) { next(e); }
   });
 
-  router.patch('/:id/status', requireAuth, (req, res, next) => {
+  router.patch('/:id/status', requireAuth, async (req, res, next) => {
     try {
-      const updated = service.updateStatus(req.params.id, (req.body || {}).status);
+      const updated = await service.updateStatus(req.params.id, (req.body || {}).status);
       res.json(ok(updated));
     } catch (e) { next(e); }
   });
 
-  router.delete('/', requireAuth, (req, res, next) => {
+  router.delete('/', requireAuth, async (req, res, next) => {
     try {
       const ids = (req.body || {}).ids;
-      service.deleteAll(ids);
+      await service.deleteAll(ids);
       res.json(ok('Inquiries deleted successfully'));
     } catch (e) { next(e); }
   });

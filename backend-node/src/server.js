@@ -3,11 +3,11 @@ const session = require('express-session');
 const cors = require('cors');
 const morgan = require('morgan');
 const path = require('path');
-const fs = require('fs');
 
 const config = require('./config');
 const { makeUploader } = require('./utils/upload');
 const errorHandler = require('./middleware/errorHandler');
+const gridfs = require('./db/gridfs');
 
 const AuthService = require('./services/authService');
 const FileService = require('./services/fileService');
@@ -17,37 +17,32 @@ const InquiryService = require('./services/inquiryService');
 const ContactInfoService = require('./services/contactInfoService');
 const EmailService = require('./services/emailService');
 
-const ProductRepository = require('./repositories/productRepository');
-const CertificateRepository = require('./repositories/certificateRepository');
-const ContactInfoRepository = require('./repositories/contactInfoRepository');
-const InquiryRepository = require('./repositories/inquiryRepository');
+// Repositories — pick JSON or Mongo based on STORAGE_MODE.
+// ponytail: one wire site, two implementations behind the same interface.
+const useMongo = !!process.env.MONGODB_URI;
+const storageMode = process.env.STORAGE_MODE || (useMongo ? 'gridfs' : 'local');
 
-const buildAuthRouter = require('./routes/auth');
-const buildProductRouter = require('./routes/products');
-const buildCertificateRouter = require('./routes/certificates');
-const buildInquiryRouter = require('./routes/inquiries');
-const buildContactInfoRouter = require('./routes/contactInfo');
-const buildSettingsRouter = require('./routes/settings');
+const ProductRepo = useMongo ? require('./repositories/productRepositoryMongo') : require('./repositories/productRepository');
+const CertificateRepo = useMongo ? require('./repositories/certificateRepositoryMongo') : require('./repositories/certificateRepository');
+const ContactInfoRepo = useMongo ? require('./repositories/contactInfoRepositoryMongo') : require('./repositories/contactInfoRepository');
+const InquiryRepo = useMongo ? require('./repositories/inquiryRepositoryMongo') : require('./repositories/inquiryRepository');
 
-// ponytail: single boot path, fail fast if config/data dirs aren't reachable.
-fs.mkdirSync(config.paths.images, { recursive: true });
-fs.mkdirSync(config.paths.pdfs, { recursive: true });
-
-const emailService = new EmailService({
-  host: config.mail.host,
-  port: config.mail.port,
-  user: config.mail.user,
-  pass: config.mail.pass,
-  receiver: config.mail.receiver,
-});
+const fileService = new FileService({ imagesDir: config.paths.images, pdfsDir: config.paths.pdfs, mode: storageMode });
 
 const authService = new AuthService(config.admin);
-const fileService = new FileService({ imagesDir: config.paths.images, pdfsDir: config.paths.pdfs });
+const emailService = new EmailService({
+  host: config.mail.host, port: config.mail.port,
+  user: config.mail.user, pass: config.mail.pass, receiver: config.mail.receiver,
+});
 
-const productRepo = new ProductRepository(config.paths.productsJson);
-const certificateRepo = new CertificateRepository(config.paths.certificatesJson);
-const contactInfoRepo = new ContactInfoRepository(config.paths.contactInfoJson);
-const inquiryRepo = new InquiryRepository(config.paths.inquiriesJson);
+function makeRepo(Cls, seedPath) {
+  return useMongo ? new Cls(seedPath) : new Cls(seedPath);
+}
+
+const productRepo = makeRepo(ProductRepo, config.paths.productsJson);
+const certificateRepo = makeRepo(CertificateRepo, config.paths.certificatesJson);
+const contactInfoRepo = makeRepo(ContactInfoRepo, config.paths.contactInfoJson);
+const inquiryRepo = useMongo ? new InquiryRepo() : new InquiryRepo(config.paths.inquiriesJson);
 
 const productService = new ProductService({ repository: productRepo, fileService });
 const certificateService = new CertificateService({ repository: certificateRepo, fileService });
@@ -57,8 +52,6 @@ const contactInfoService = new ContactInfoService({ repository: contactInfoRepo 
 const upload = makeUploader();
 
 const app = express();
-
-// ponytail: trust proxy for production cookies behind a load balancer (matches prod cookie security).
 app.set('trust proxy', 1);
 app.use(morgan(config.env === 'dev' ? 'dev' : 'combined'));
 app.use(express.json({ limit: '5mb' }));
@@ -66,7 +59,6 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(cors({
   origin: (origin, cb) => {
-    // Allow same-origin / curl (no Origin header) or any explicit allow-list entry.
     if (!origin) return cb(null, true);
     if (config.corsAllowedOrigins.includes(origin)) return cb(null, true);
     return cb(null, false);
@@ -77,34 +69,69 @@ app.use(cors({
   maxAge: 3600,
 }));
 
+// Session storage — in-memory locally (single process), Mongo in serverless.
+// ponytail: connect-mongo is the standard adapter; using one dependency is fine here.
+let sessionStore;
+if (useMongo) {
+  const MongoStore = require('connect-mongo');
+  sessionStore = MongoStore.create({
+    mongoUrl: process.env.MONGODB_URI,
+    dbName: process.env.MONGODB_DB || 'voltherm',
+    collectionName: 'sessions',
+    ttl: 30 * 60,
+  });
+}
+
 app.use(session({
   name: 'connect.sid',
   secret: config.sessionSecret,
   resave: false,
   saveUninitialized: false,
+  store: sessionStore,
   cookie: {
     httpOnly: true,
     secure: config.env === 'prod',
     sameSite: config.env === 'prod' ? 'none' : 'lax',
-    maxAge: 30 * 60 * 1000, // 30 minutes, matches Spring session timeout
+    maxAge: 30 * 60 * 1000,
   },
 }));
 
-// Static images (mirrors /images/** resource handler in WebConfig)
-app.use('/images', express.static(config.paths.images, { maxAge: '1h' }));
+// Image serving:
+//  - local mode:  express.static('/images') reads from imagesDir
+//  - gridfs mode: an Express route streams the file out of the images bucket
+if (storageMode === 'gridfs') {
+  app.get('/images/:filename', async (req, res, next) => {
+    try {
+      const stream = await gridfs.openDownloadStream('images', req.params.filename);
+      if (!stream) return res.status(404).end();
+      // Best-effort content type from the stored file metadata.
+      const bucket = await gridfs.getBucket('images');
+      const files = await bucket.find({ filename: req.params.filename }).limit(1).toArray();
+      if (files[0] && files[0].contentType) res.setHeader('Content-Type', files[0].contentType);
+      stream.on('error', next);
+      stream.pipe(res);
+    } catch (e) { next(e); }
+  });
+} else {
+  app.use('/images', express.static(config.paths.images, { maxAge: '1h' }));
+}
 
-// Health
-app.get('/health', (req, res) => res.json({ status: 'ok', env: config.env }));
+app.get('/health', (req, res) => res.json({ status: 'ok', env: config.env, storage: storageMode }));
 
-// API routes
-app.use('/api/admin', buildAuthRouter({ authService, emailService }));
-app.use('/api/products', buildProductRouter({ service: productService, upload, imagesDir: config.paths.images }));
+const buildAuthRouter = require('./routes/auth');
+const buildProductRouter = require('./routes/products');
+const buildCertificateRouter = require('./routes/certificates');
+const buildInquiryRouter = require('./routes/inquiries');
+const buildContactInfoRouter = require('./routes/contactInfo');
+const buildSettingsRouter = require('./routes/settings');
+
+app.use('/api/admin', buildAuthRouter({ authService }));
+app.use('/api/products', buildProductRouter({ service: productService, upload }));
 app.use('/api/certificates', buildCertificateRouter({ service: certificateService, upload }));
 app.use('/api/inquiries', buildInquiryRouter({ service: inquiryService }));
 app.use('/api/contact-info', buildContactInfoRouter({ service: contactInfoService }));
 app.use('/api/settings', buildSettingsRouter({ authService, emailService }));
 
-// 404 fallthrough
 app.use((req, res) => res.status(404).json({
   success: false,
   error: { code: 'NOT_FOUND', message: `Route not found: ${req.method} ${req.path}`, status: 404 },
@@ -112,8 +139,13 @@ app.use((req, res) => res.status(404).json({
 
 app.use(errorHandler);
 
-const server = app.listen(config.port, () => {
-  console.log(`✓ Voltherm backend (Node) listening on http://localhost:${config.port}  [${config.env}]`);
-});
+// Only listen when running directly (not in serverless).
+if (require.main === module) {
+  const server = app.listen(config.port, () => {
+    console.log(`✓ Voltherm backend (Node) listening on http://localhost:${config.port}  [${config.env}] storage=${storageMode}`);
+  });
+  module.exports = { app, server };
+}
 
-module.exports = { app, server };
+// Vercel serverless entry — export the app.
+module.exports = app;
