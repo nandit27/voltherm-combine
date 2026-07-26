@@ -1,0 +1,18 @@
+{
+    "name": "voltherm-backend-node",
+    "version": "1.0.0",
+    "description": "Voltherm Backend in Node + Express",
+    "main": "src/server.js",
+    "scripts": {
+        "start": "node src/server.js",
+        "dev": "node --watch src/server.js"
+    },
+    "dependencies": {
+        "express": "^4.21.1",
+        "express-session": "^1.18.1",
+        "multer": "^2.0.1",
+        "nodemailer": "^6.9.16",
+        "cors": "^2.8.5",
+        "morgan": "^1.10.0"
+    }
+}

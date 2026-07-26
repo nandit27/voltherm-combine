@@ -1,0 +1,13 @@
+node_modules/
+images/*
+pdfs/*
+uploads/*
+!images/.gitkeep
+!pdfs/.gitkeep
+!uploads/.gitkeep
+data/products.json
+data/inquiries.json
+data/contact-info.json
+data/certificates.json
+.env
+*.log
